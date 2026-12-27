@@ -81,8 +81,39 @@ def tile(link, img, alt, width):
     return f'<a href="{link}"><img src="{RAW}/img/{img}.webp" width="{width}%" align="top" alt="{e(alt)}"></a>'
 
 
+def badge(name, kind):
+    style = "?style=flat-square&label=&color=c62828"
+    if kind == "release":
+        src = f"https://img.shields.io/github/v/release/{c.owner(name)}/{name}{style}"
+    else:
+        src = f"https://img.shields.io/badge/{kind}-555555?style=flat-square"
+    img = f'<img src="{e(src)}" alt="{kind}" align="top">'
+    return f'<a href="{c.SITE}/{name}/">{img}</a>' if kind == "online" else img
+
+
+def tree():
+    """Every project of the organisation, drawn as folders."""
+    out = ["<b>Human:</b> Show me everything.", "<b>AI:</b> Here you go. I sorted it. You are welcome.", "", "<b>MrAurevo/</b>"]
+    for i, (folder, rows) in enumerate(c.TREE):
+        last = i == len(c.TREE) - 1
+        out.append(f"{'└' if last else '├'}── <b>{folder}/</b>")
+        for j, (icon, r, name, kind, text) in enumerate(rows):
+            branch = "└" if j == len(rows) - 1 else "├"
+            out.append(f'{" " if last else "│"}   {branch}── {icon} <a href="{repo(r)}">{name}</a>{" " * (18 - len(name))}{badge(r, kind)}  <i>{e(text)}</i>')
+    return "<pre>" + "\n".join(out) + "</pre>"
+
+
+QUESTIONS = [
+    ("How do I install an app?", "Open its page, go to <b>Releases</b>, and download the installer. The number next to each name is the latest version."),
+    ("Windows shows a warning. Is that normal?", "Yes. The installers are not signed, because a certificate is paid every year. SmartScreen may show a warning the first time. The source code is there if you want to check."),
+    ("Who writes the code?", "AI does. A human has the ideas, tests every app and decides when it ships."),
+    ("And Linux?", f'The Linux apps are <a href="{c.LINUX}">on the Mr-Aurevo-X profile</a> for now.'),
+    ("I found a bug.", "Open an issue on the page of the app. French and English are both fine."),
+]
+
+
 def readme():
-    """The organisation page: a few chosen apps, then two doors to the full lists."""
+    """The organisation page: a few chosen apps, the full tree, then short answers."""
     tiles = [
         tile(repo("AI-Interact"), "ai-interact", "AI-Interact: see what your AI assistants do, check it, undo it, and make them work together", 100),
         tile(repo("Dashboard"), "dashboard", "Dashboard: your PC at a glance, live", 50),
@@ -103,6 +134,9 @@ def readme():
         f'<p align="center"><a href="{c.SITE}"><img src="{RAW}/banner.jpg" width="100%" alt="Mr-Aurevo. Free apps for Windows and Linux. Made with AI, tested by a human."></a></p>',
         f'<p><img src="{RAW}/img/chat.svg" width="100%" alt="{e(chat)}"></p>',
         f'<p>{"".join(tiles)}</p>',
+        '<h2 id="apps">All the apps</h2>', tree(),
+        "<h2>Good to know</h2>",
+        "\n".join(f"<details><summary><b>{q}</b></summary><p>{r}</p></details>" for q, r in QUESTIONS),
         f'<p align="center">Free, no account, no telemetry, open source. <a href="{c.SITE}/#support">Support the work</a></p>',
     ]) + "\n"
 

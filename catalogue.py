@@ -119,6 +119,54 @@ SMALL = [
      "Un bot de protection Discord à héberger soi-même, avec un tableau de bord web."),
 ]
 
+# The tree on the organisation page (English only). Each folder: name, then its lines:
+# icon, repository, name shown, badge ("release", or a word such as "source"), short description.
+TREE = [
+    ("pc-command", [
+        ("💻", "Hub-Systeme", "System", "release", "cleanup · disk map · memory · processes · uninstall"),
+        ("📡", "Hub-Reseau", "Network", "release", "firewall · DNS · live connections · Wi-Fi"),
+        ("🔒", "Hub-Securite", "Security", "release", "permissions · certificates · Git · Windows audit"),
+        ("🧰", "Hub-Utilitaires", "Utilities", "release", "text · passwords · PDF · archives · images"),
+    ]),
+    ("everyday", [
+        ("📊", "Dashboard", "Dashboard", "release", "CPU · GPU · RAM · fans · storage · network, live"),
+        ("📱", "QrTools", "QrTools", "release", "QR codes, one by one or in batches"),
+        ("📐", "UnitConvert", "UnitConvert", "release", "units and currencies, also offline"),
+        ("⏰", "TimeTools", "TimeTools", "release", "timestamps · stopwatch · timers · Pomodoro"),
+        ("⚓", "LocalDock", "LocalDock", "release", "your development servers and open local ports"),
+        ("🧾", "install-receipt", "Install Receipt", "release", "a receipt of what every install really added"),
+    ]),
+    ("privacy", [
+        ("📷", "PixClean", "PixClean", "release", "removes the location and camera data in photos"),
+        ("🔐", "LocalCrypt", "LocalCrypt", "release", "encrypts text and files (AES-256-GCM)"),
+        ("🐤", "Canary", "Canary", "release", "bait files that catch ransomware early"),
+    ]),
+    ("news", [
+        ("📰", "PluriView-Releases", "PluriView", "release", "Belgium · France · Luxembourg · EU · world"),
+        ("🎮", "GamingView-Releases", "GamingView", "release", "games · AI · computing · hardware"),
+        ("🪙", "CryptoView-Releases", "CryptoView", "release", "crypto news and prices"),
+    ]),
+    ("games-and-fun", [
+        ("📋", "GameChangelog", "GameChangelog", "release", "patch notes for your Steam games (unofficial)"),
+        ("⚡", "SoftTunes", "SoftTunes", "release", "gets Windows ready to play, measures FPS"),
+        ("🫧", "VoidBlob", "VoidBlob", "release", "a desktop blob that reacts to your PC"),
+        ("🌃", "pidtown", "Pidtown", "release", "your PC as a 3D city"),
+        ("🎁", "overwrapped", "Overwrapped", "online", "a message to unwrap by hand, in the browser"),
+    ]),
+    ("ai", [
+        ("🤖", "AI-Interact", "AI-Interact", "source", "see, check and undo what your AI assistants do"),
+        ("🧰", "agent-aftercare", "agent-aftercare", "source", "six skills for after the work"),
+        ("🔎", "pc-blame", "pc-blame", "source", "what changed just before your PC broke"),
+        ("📋", "agent-did-what", "agent-did-what", "source", "what your AI agent did to your PC"),
+        ("🤐", "stop-asking-me", "stop-asking-me", "source", "turns your usual answers into rules"),
+        ("💾", "if-my-pc-dies", "if-my-pc-dies", "source", "what you would lose if your PC died tonight"),
+        ("🎤", "describe-a-voice", "describe-a-voice", "guide", "describe a voice, get it, use it offline"),
+    ]),
+    ("self-hosted", [
+        ("👮", "Mr-X-Sentinel", "Mr-X-Sentinel", "release", "a Discord protection bot with a web dashboard"),
+    ]),
+]
+
 LINUX = "https://github.com/Mr-Aurevo-X#user-content-linux"
 DISCORD = "https://discord.com/users/406891052516114442"
 YOUTUBE = "https://www.youtube.com/@MrAurevoYT"
