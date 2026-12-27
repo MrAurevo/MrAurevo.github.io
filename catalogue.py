@@ -105,6 +105,10 @@ APPS = [
 ]
 
 LINUX_APPS = [
+    # Its releases stay on the Mr-Aurevo-X profile. The picture is marked "SPECIMEN" on purpose.
+    ("crypto-tracker", "linux-flatpak-releases", "Crypto Tracker",
+     "Follows your crypto portfolio: transactions, gains and losses, allocation, charts and price alerts.",
+     "Suit ton portefeuille crypto : transactions, gains et pertes, répartition, graphiques et alertes de prix."),
     ("forge", "Forge-Linux", "Forge",
      "Extracts zip and tar archives, splits large files and checks SHA-256 sums.",
      "Extrait les archives zip et tar, découpe les gros fichiers et vérifie les empreintes SHA-256."),
