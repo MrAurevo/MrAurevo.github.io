@@ -1,11 +1,10 @@
 // Header animation: rain, a lightning strike now and then, and, once per visit to the page,
 // the name glitches and the tagline is typed again.
-// Off by default when the visitor wants less motion or saves data; the button in the header turns it on or off.
+// On by default for everyone, on purpose; the button in the header turns it off and the choice is kept.
 // Nothing runs while the header is off screen.
 {
   const hero = document.querySelector(".hero");
-  const calm = matchMedia("(prefers-reduced-motion:reduce)").matches || (navigator.connection && navigator.connection.saveData);
-  let on = !calm, stop = null;
+  let on = true, stop = null;
   try { const saved = localStorage.getItem("motion"); if (saved) on = saved === "on"; } catch (_) {}
 
   const button = document.createElement("button");
