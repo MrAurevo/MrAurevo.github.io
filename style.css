@@ -140,6 +140,8 @@ article{display:flex;flex-direction:column}
 .caption.ada b{color:#ff9ccb}.caption.alan b{color:#8fb8ff}
 .caption span{visibility:hidden}.caption .on{visibility:visible}
 .bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:#0005}.bar i{display:block;height:100%;background:var(--gold);transform:scaleX(0);transform-origin:0 0}
+.how{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 40px;margin-top:22px}.how p{flex:1 1 420px;max-width:74ch;margin:0;color:var(--soft)}.how b{display:block;font:600 24px/1.25 "Barlow Condensed",sans-serif;color:var(--ink)}
+@media(max-width:560px){.how p{flex-basis:100%}}
 .duet .fine{color:var(--soft);font-size:15px;margin:12px 0 0}
 .hear{font:600 17px/1.2 Barlow,"Segoe UI",sans-serif}
 .duet[data-state=rest] .hear :is(.hold,.on),.duet[data-state=play] .hear :is(.start,.on),.duet[data-state=pause] .hear :is(.start,.hold){display:none}

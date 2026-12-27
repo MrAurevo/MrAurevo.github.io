@@ -103,7 +103,7 @@ def page():
     values = {
         "FEATURED": both(c.FEATURED, "h2", False), "HUBS": "\n".join(map(both, c.HUBS)), "NEWS": "\n".join(both(x, split=False) for x in c.NEWS),
         "APPS": "\n".join(map(row, c.APPS)), "LINUX_APPS": "\n".join(map(row, c.LINUX_APPS)),
-        "AI_CLIP": clip(ak, an), "AI_TEXT": t(aen, afr, "p"), "AI_REPO": repo(ar),
+        "AI_CLIP": clip(ak, an), "AI_TEXT": t(aen, afr, "p"), "AI_REPO": repo(ar), "VOICE_REPO": repo("describe-a-voice"),
         "AI_TOOLS": "\n".join(map(line, c.AI_TOOLS)), "SMALL": "\n".join(map(line, c.SMALL)),
         "CONTACT": contact(),
         "VISITS": visits(), "TOTAL": total(),
