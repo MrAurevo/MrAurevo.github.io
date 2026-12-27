@@ -29,7 +29,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-he
 @keyframes eye{0%,100%{opacity:0}9%{opacity:.3}13%{opacity:.08}17%{opacity:.38}30%{opacity:.14}46%{opacity:.32}50%{opacity:0}53%{opacity:.42}57%{opacity:.16}74%{opacity:.34}88%{opacity:.06}}
 @keyframes lens{to{transform:translateY(-73.77%)}}
 /* Pointing at the head (or tapping it) opens a video screen out of it; site.js adds .open. */
-.peek{position:absolute;left:0;bottom:0;display:block;width:min(680px,calc(100vw - 40px));max-width:none;height:auto;aspect-ratio:16/9;background:#000;border:2px solid #f0b45a99;visibility:hidden;opacity:0;clip-path:circle(calc(var(--d)/2) at calc(var(--d)/2) calc(100% - var(--d)/2));transition:clip-path .4s ease-in,opacity .15s .25s,visibility 0s .4s}
+.peek{position:absolute;left:0;bottom:0;display:block;width:max(240px,calc(var(--d)*16/9));max-width:none;height:auto;aspect-ratio:16/9;background:#000;border:2px solid #f0b45a99;visibility:hidden;opacity:0;clip-path:circle(calc(var(--d)/2) at calc(var(--d)/2) calc(100% - var(--d)/2));transition:clip-path .4s ease-in,opacity .15s .25s,visibility 0s .4s}
 .head.open .face{box-shadow:none}
 .head.open .peek{visibility:visible;opacity:1;clip-path:circle(125% at calc(var(--d)/2) calc(100% - var(--d)/2));transition:clip-path .6s ease-out,opacity .15s}
 .top nav{display:flex;gap:6px;margin-left:auto}
