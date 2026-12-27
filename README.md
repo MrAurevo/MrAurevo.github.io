@@ -2,7 +2,7 @@
 
 The Mr-Aurevo website: [mraurevo.com](https://mraurevo.com)
 
-Static page on GitHub Pages. No framework, no cookies. The contact form (Web3Forms) and the visit counter (GoatCounter) are off when their codes in `catalogue.py` are empty.
+Static page on GitHub Pages. No framework, no cookies. The visit counter (GoatCounter) is off when its code in `catalogue.py` is empty.
 
 | File | Role |
 |---|---|

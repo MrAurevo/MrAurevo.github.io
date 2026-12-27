@@ -272,10 +272,8 @@ TIKTOK = "https://www.tiktok.com/@mraurevo"
 GITHUB = "https://github.com/MrAurevo"
 SITE = "https://mraurevo.com"
 
-# Contact form (web3forms.com). Empty: the page has no form. The key is public by design: it can only send to its owner.
-FORM_KEY = "a70a8988-fc20-4b2e-8bbc-0a30f6e8cd80"
-# How long Web3Forms keeps a message: must match the setting of the form over there.
-FORM_KEEP = ("about 30 days", "environ 30 jours")
+# Contact address. The page spells it "name [at] domain" and site.js puts it back together, to slow down spam robots.
+MAIL = "contact@mraurevo.com"
 
 # Visit counter (goatcounter.com, no cookies): the code in https://CODE.goatcounter.com. Empty: nothing is counted.
 COUNTER = "mraurevo"

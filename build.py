@@ -69,25 +69,13 @@ def line(x):
 
 
 def contact():
-    """The contact form, or nothing while there is no key."""
-    if not c.FORM_KEY:
-        return ""
-    ken, kfr = c.FORM_KEEP
+    name, domain = c.MAIL.split("@")
     return f'''
 
 <section class="band" id="contact">
   <h2>Contact</h2>
   <p class="sub">{t("A question, a bug, an idea for an app? Write to me in English or in French.", "Une question, un bug, une idée d'app ? Écris-moi en français ou en anglais.")}</p>
-  <form class="contact" action="https://api.web3forms.com/submit" method="post">
-    <input type="hidden" name="access_key" value="{e(c.FORM_KEY)}">
-    <input type="hidden" name="subject" value="Message from mraurevo.com">
-    <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <label>{t("Name (optional)", "Nom (facultatif)")}<input name="name" autocomplete="name" maxlength="100"></label>
-    <label>{t("Your email, for the answer", "Ton e-mail, pour la réponse")}<input type="email" name="email" autocomplete="email" maxlength="200" required></label>
-    <label class="wide">{t("Message", "Message")}<textarea name="message" rows="6" maxlength="5000" required></textarea></label>
-    <details class="wide fine"><summary>{t("Your email is only used to answer you.", "Ton e-mail sert seulement à te répondre.")} <u>{t("Where does the message go?", "Où va le message ?")}</u></summary>{t(f"It goes through Web3Forms (India, servers in the United States), which keeps it for {ken}, possibly with technical data such as your IP address. Write to me to have it deleted.", f"Il passe par Web3Forms (Inde, serveurs aux États-Unis), qui le garde {kfr}, parfois avec des données techniques comme ton adresse IP. Écris-moi pour le faire supprimer.", "p")}</details>
-    <p class="wide acts"><button class="btn">{t("Send", "Envoyer")}</button><span class="state" role="status"></span></p>
-  </form>
+  <p class="mail"><a data-name="{name}" data-domain="{domain}">{name} [at] {domain}</a><button data-copy="" aria-label="Copy the email address" hidden>{t("Copy", "Copier")}</button></p>
 </section>'''
 
 
@@ -105,7 +93,7 @@ def page():
         "APPS": "\n".join(map(row, c.APPS)), "LINUX_APPS": "\n".join(map(row, c.LINUX_APPS)),
         "AI_CLIP": clip(ak, an), "AI_TEXT": t(aen, afr, "p"), "AI_REPO": repo(ar),
         "AI_TOOLS": "\n".join(map(line, c.AI_TOOLS)), "SMALL": "\n".join(map(line, c.SMALL)),
-        "CONTACT": contact(), "CONTACT_NAV": '\n    <a href="#contact">Contact</a>' if c.FORM_KEY else "",
+        "CONTACT": contact(),
         "VISITS": visits(),
         "COUNT_SCRIPT": f'\n<script data-goatcounter="https://{c.COUNTER}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>' if c.COUNTER else "",
         "WALLETS": "\n".join(f'<li><b>{a}</b><span>{n}</span><code>{w}</code><button data-copy="{w}" aria-label="Copy the {a} address on {n}">{t("Copy", "Copier")}</button></li>' for a, n, w in c.WALLETS),
