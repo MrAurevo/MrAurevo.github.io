@@ -1,4 +1,5 @@
-:root{color-scheme:dark;--bg:#0b0809;--up:#161011;--line:#32211f;--ink:#efece4;--soft:#b8b0a6;--red:#e63a2c;--deep:#6b120d}
+/* The colours of the header picture: plum night, gold light, and red only for the drip. */
+:root{color-scheme:dark;--bg:#130c13;--line:#46303a;--ink:#f1ebdd;--soft:#c5b9b1;--red:#e63a2c;--gold:#f0b45a;--pill:#3b2530}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
@@ -7,7 +8,7 @@ img{max-width:100%;height:auto;display:block}
 a{color:inherit;text-underline-offset:4px}
 p{margin:0 0 1em}
 h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.05;margin:0;text-wrap:balance}
-h2{font-size:clamp(34px,4.6vw,52px);font-weight:700;margin-bottom:.35em}
+h2{font:400 clamp(35px,4.6vw,54px)/1.08 "Londrina Solid","Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.02em;margin-bottom:.35em}
 h3{font-size:27px;font-weight:600;display:flex;align-items:center;gap:12px;margin-bottom:8px}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
@@ -16,7 +17,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-he
 .note{color:var(--soft);font-size:15px;margin:22px 0 0}
 .body .fine{color:var(--soft);font-size:13px;margin-top:8px}
 
-.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:28px;padding:8px max(20px,calc((100% - 1240px)/2));background:#0b0809f2;border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:28px;padding:8px max(20px,calc((100% - 1240px)/2));background:#130c13f2;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:12px;font:700 24px "Barlow Condensed",sans-serif;text-decoration:none;white-space:nowrap}
 /* The code scrolls inside the left glass; hero.js starts and stops it. Pointing at the picture enlarges it. */
 .face{position:absolute;z-index:2;left:max(20px,calc((100% - 1560px)/2));bottom:20px;width:clamp(96px,19vw,270px);aspect-ratio:1;border-radius:50%;overflow:hidden;transform-origin:0 100%;transition:transform .25s;box-shadow:0 0 0 2px #f0b45a99,0 8px 22px #000b}.face img{display:block;width:100%;height:100%}
@@ -32,20 +33,20 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-he
 .top nav a:hover{color:#fff}
 .lang{display:flex}
 .lang button{width:44px;color:var(--soft)}
-.lang button[aria-pressed=true]{color:#fff;box-shadow:inset 0 -3px var(--red)}
+.lang button[aria-pressed=true]{color:#fff;box-shadow:inset 0 -3px var(--gold)}
 
 .hero{position:relative;display:grid;place-items:center;min-height:min(780px,82vh);overflow:hidden;text-align:center}
 .city{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
-.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 46%,#0b080959,#0b080900),linear-gradient(#0b080900 72%,var(--bg))}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 46%,#0b080959,#0b080900),linear-gradient(#130c1300 72%,var(--bg))}
 .in{position:relative;z-index:1;padding:40px 20px}
 /* The code on the left: hero.js writes it twice, one copy after the other, so the loop has no visible end. */
 .code{position:absolute;left:max(20px,calc((100% - 1560px)/2));top:0;height:47%;margin:0;overflow:hidden;pointer-events:none;text-align:left;font:15px/25px Consolas,"Cascadia Mono",Menlo,"DejaVu Sans Mono",monospace;color:#d5dcf5;opacity:.88;-webkit-mask:linear-gradient(#0000,#000 22%,#000 66%,#0000);mask:linear-gradient(#0000,#000 22%,#000 66%,#0000)}
 .code div{animation:scroll 46s linear infinite paused}.code.run div{animation-play-state:running}
 @keyframes scroll{to{transform:translateY(-50%)}}
 .code .k{color:#ff6b81}.code .f{color:#ffd479}.code .s{color:#a5e075}.code .h{color:#5fdcec}.code .a{color:#cf9bff}.code .g{color:#ff9f5a}.code .c{color:#9a93a8}
-@media(max-width:1180px){.code{display:none}}
+@media(max-width:1240px){.code{display:none}}
 .storm{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.motion{position:absolute;z-index:1;right:max(20px,calc((100% - 1240px)/2));bottom:14px;display:flex;align-items:center;gap:10px;padding:0 12px;border-radius:4px;background:#0b0809b3;color:var(--soft);font-size:15px}.motion:hover{color:#fff}
+.motion{position:absolute;z-index:1;right:max(20px,calc((100% - 1240px)/2));bottom:14px;display:flex;align-items:center;gap:10px;padding:0 12px;border-radius:999px;color:var(--soft);font-size:15px}.motion:hover{color:#fff}
 .motion i{width:34px;height:18px;border-radius:9px;background:radial-gradient(circle at 9px 9px,#fff 6px,#5a4f4b 6.8px)}
 .motion[aria-pressed=true] i{background:radial-gradient(circle at 25px 9px,#fff 6px,#c98427 6.8px)}
 .in h1{position:relative;width:min(747px,86vw);margin:auto}.in h1 img{width:100%}
@@ -59,11 +60,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-he
 .cursor{position:absolute;left:0;top:0;width:.52em;height:1.15em;margin-top:.02em;background:var(--red)}
 .drip{width:min(400px,46vw);margin:4px auto -34px}
 .lede{position:relative;font:400 clamp(23px,2.9vw,34px)/1.2 "Londrina Solid","Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.025em;color:#e6e1cf;filter:drop-shadow(0 2px 2px #000c) drop-shadow(0 0 7px #0009);max-width:34ch;margin:0 auto 26px;text-wrap:balance}
-.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:0}.cta .btn{border-radius:999px;padding:0 30px}
-.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border-radius:4px;background:#f0b45a;color:#1c1009;font-weight:600;text-decoration:none}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:0}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 30px;border-radius:999px;background:var(--gold);color:#1c1009;font-weight:600;text-decoration:none}
 .btn:hover{background:#ffcb7d}
 .ghost{background:#0b0809b3;color:#fff;box-shadow:inset 0 0 0 2px #8b837a}.ghost:hover{background:#2a1c1b}
-.light{background:var(--ink);color:#200806}.light:hover{background:#fff}
 
 .promise{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding:30px max(20px,calc((100% - 1240px)/2));border-bottom:1px solid var(--line)}
 .promise p{margin:0;color:var(--soft)}
@@ -72,13 +72,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-he
 .feature{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
 .feature h2{font-size:clamp(44px,6vw,72px)}
 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin:18px 0 0}
-.get{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:4px;background:#3a1512;color:#fff;font-weight:600;text-decoration:none}
-.get:hover{background:#c92a1e}
+.get{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--pill);box-shadow:inset 0 0 0 1px #f0b45a73;color:#ffdca6;font-weight:600;text-decoration:none}
+.get:hover{background:var(--gold);color:#1c1009}
 .acts a:not(.btn,.get){padding:10px 0;color:var(--soft)}
 .shot{display:block;width:100%;padding:0;border-radius:6px;overflow:hidden;background:#000;box-shadow:0 0 0 1px var(--line);cursor:zoom-in}
 .shot img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:0 0}
 .feature .shot img{aspect-ratio:1064/681}
-.shot:hover{box-shadow:0 0 0 2px var(--red)}
+.shot:hover{box-shadow:0 0 0 2px var(--gold)}
 [data-shot=voidblob] img{object-position:12% 50%}
 
 .grid{display:grid;gap:34px 28px;margin-top:28px}
@@ -90,8 +90,8 @@ article[hidden]{display:none}
 .body .acts{margin-top:auto;padding-top:14px}
 .icon{width:40px;height:40px;flex:none}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.filters button{padding:0 18px;border-radius:4px;box-shadow:inset 0 0 0 1px #5a403c}
-.filters button[aria-pressed=true]{background:var(--ink);color:#200806;font-weight:600}
+.filters button{padding:0 20px;border-radius:999px;box-shadow:inset 0 0 0 1px #6d4f57}.filters button:hover{box-shadow:inset 0 0 0 1px var(--gold)}
+.filters button[aria-pressed=true]{background:var(--gold);color:#1c1009;font-weight:600}
 
 .ai,.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px)}
 .ai{margin-top:24px}.ai h3{margin-top:18px}
@@ -100,20 +100,19 @@ article[hidden]{display:none}
 .lines li{border-bottom:1px solid var(--line)}
 .lines a{display:block;padding:15px 0;color:var(--soft);text-decoration:none}
 .lines b{display:block;color:var(--ink);font:600 24px/1.25 "Barlow Condensed",sans-serif}
-.lines a:hover b{color:#ff7467}
+.lines a:hover b{color:var(--gold)}
 
-.made{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,72px);margin-top:clamp(56px,7vw,100px);background:var(--deep);padding-right:max(20px,calc((100% - 1240px)/2))}
-.made>img{width:100%;height:100%;max-height:600px;object-fit:cover;object-position:50% 20%}
-.made>div{padding:44px 0}
+.made{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,72px);margin-top:clamp(56px,7vw,100px);padding:clamp(36px,4.5vw,64px) max(20px,calc((100% - 1240px)/2));background:linear-gradient(var(--bg),#3d1526 20%,#7b2c2c 52%,#8f4630 70%,#3d1a24 90%,var(--bg))}
+.made>img{width:100%;border-radius:6px;box-shadow:0 0 0 2px #f0b45a99,0 14px 40px #0008}
 .made p{max-width:52ch;font-size:19px}
 
 details{margin-top:6px}
-summary{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:4px;box-shadow:inset 0 0 0 1px #5a403c;font-weight:600;cursor:pointer}
+summary{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;box-shadow:inset 0 0 0 1px #f0b45a73;font-weight:600;cursor:pointer}
 .wallets{list-style:none;padding:0;margin:20px 0 0}
 .wallets li{display:grid;grid-template-columns:70px 170px minmax(0,1fr) auto;gap:14px;align-items:center;border-top:1px solid var(--line);padding:6px 0}
 .wallets span{color:var(--soft)}.wallets button span{color:inherit}
 code{font:15px/1.4 Consolas,monospace;overflow-wrap:anywhere}
-.wallets button{padding:0 16px;border-radius:4px;background:#3a1512}
+.wallets button{padding:0 18px;border-radius:999px;background:var(--pill)}.wallets button:hover{background:var(--gold);color:#1c1009}
 
 footer{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:clamp(56px,7vw,100px);padding:24px max(20px,calc((100% - 1240px)/2));border-top:1px solid var(--line);color:var(--soft)}
 footer img{border-radius:50%}footer p{margin:0 auto 0 0}
@@ -126,7 +125,7 @@ dialog form{position:sticky;top:0;height:0;text-align:right}
 dialog button{width:48px;height:48px;background:#000c;font-size:30px;line-height:1}
 
 @media(max-width:900px){.three{grid-template-columns:repeat(2,minmax(0,1fr))}.feature,.ai,.duo,.made{grid-template-columns:minmax(0,1fr)}
-.made{padding:0}.made>img{max-height:400px}.made>div{padding:8px 20px 44px}}
+.made>img{max-width:560px;margin:auto}}
 @media(max-width:700px){.top{flex-wrap:wrap;gap:0 12px;padding-bottom:0}.lang{margin-left:auto}.top nav{order:3;width:100%;margin:0 -12px;overflow-x:auto}html{scroll-padding-top:112px}
 .hero{min-height:600px}.hero .in{margin-bottom:72px}.face{bottom:14px}.promise{grid-template-columns:minmax(0,1fr);gap:16px}
 .wallets li{grid-template-columns:60px minmax(0,1fr) auto}.wallets code{grid-column:1/-1;grid-row:2}}
