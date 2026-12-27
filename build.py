@@ -38,7 +38,8 @@ def both(x, tag="h3"):
     wk, wr, lk, lr, en, fr, den, dfr = x
     sides = [(k, r, s) for k, r, s in ((wk, wr, "Windows"), (lk, lr, "Linux")) if r]
     big = tag == "h2"
-    pictures = "".join(shot(k, f"{en}, {s}", big, s) for k, _, s in sides)
+    # The big one looks the same on both systems: one whole picture is enough.
+    pictures = shot(wk, en, True) if big else "".join(shot(k, f"{en}, {s}", False, s) for k, _, s in sides)
     name = en if en == fr else t(en, fr)
     gets = "".join(get(r, f"{en} for {s}", f"↓ {s}") for _, r, s in sides)
     if len(sides) == 2:
