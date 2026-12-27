@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mr-Aurevo: free apps for Windows</title>
+<meta name="description" content="Free Windows apps that run on your own PC. No account, no telemetry, open source. Made with AI, tested by a human.">
+<meta property="og:title" content="Mr-Aurevo">
+<meta property="og:description" content="Free Windows apps. Made with AI, tested by a human.">
+<meta property="og:image" content="{{SITE}}/img/share.jpg">
+<meta property="og:url" content="{{SITE}}/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0809">
+<link rel="icon" href="img/avatar.webp">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Barlow:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+<script>
+// Language: the last choice, else the browser's.
+{ let l; try { l = localStorage.getItem("lang"); } catch (_) {}
+  document.documentElement.lang = l || (navigator.language.startsWith("fr") ? "fr" : "en"); }
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#top"><img src="img/avatar.webp" alt="" width="40" height="40">Mr-Aurevo</a>
+  <nav aria-label="Sections">
+    <a href="#apps"><span lang="en">Apps</span><span lang="fr">Apps</span></a>
+    <a href="#ai"><span lang="en">AI tools</span><span lang="fr">Outils IA</span></a>
+    <a href="#made"><span lang="en">How it's made</span><span lang="fr">Fabrication</span></a>
+    <a href="#support"><span lang="en">Support</span><span lang="fr">Soutenir</span></a>
+  </nav>
+  <div class="lang"><button data-lang="en">EN</button><button data-lang="fr">FR</button></div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <picture><source media="(max-width:700px)" srcset="img/city-phone.webp"><img class="city" src="img/city.webp" alt=""></picture>
+  <div class="in">
+    <h1><img src="img/name.webp" alt="Mr-Aurevo" width="747" height="183"></h1>
+    <img class="drip" src="img/drip.webp" alt="" width="432" height="168">
+    <p class="lede"><span lang="en">Free apps for Windows. Made with AI, tested by a human.</span><span lang="fr">Des apps gratuites pour Windows. Faites avec l'IA, testées par un humain.</span></p>
+    <p class="cta"><a class="btn" href="#apps"><span lang="en">See the apps</span><span lang="fr">Voir les apps</span></a><a class="btn ghost" href="{{GITHUB}}">GitHub</a></p>
+  </div>
+</section>
+
+<section class="promise" aria-label="Promises">
+  <p><b><span lang="en">No account</span><span lang="fr">Sans compte</span></b><span lang="en">Install it, open it, use it.</span><span lang="fr">Tu installes, tu ouvres, tu utilises.</span></p>
+  <p><b><span lang="en">No telemetry</span><span lang="fr">Sans télémétrie</span></b><span lang="en">Nothing about you is sent to me.</span><span lang="fr">Rien sur toi ne m'est envoyé.</span></p>
+  <p><b><span lang="en">Open source</span><span lang="fr">Code ouvert</span></b><span lang="en">Anyone can read the code.</span><span lang="fr">Tout le monde peut lire le code.</span></p>
+</section>
+
+<section class="band feature" id="apps">
+  {{FEATURED_SHOT}}
+  <div>
+    <h2>Dashboard</h2>
+    {{FEATURED_TEXT}}
+    <p class="acts">{{FEATURED_GET}}<a href="{{FEATURED_REPO}}"><span lang="en">Details</span><span lang="fr">Détails</span></a></p>
+  </div>
+</section>
+
+<section class="band">
+  <h2>PC Command</h2>
+  <p class="sub"><span lang="en">Four toolboxes for looking after a Windows PC. They ask for administrator rights.</span><span lang="fr">Quatre boîtes à outils pour entretenir un PC Windows. Elles demandent les droits d'administrateur.</span></p>
+  <div class="grid two">
+{{HUBS}}
+  </div>
+</section>
+
+<section class="band">
+  <h2><span lang="en">One app, one job</span><span lang="fr">Une app, une tâche</span></h2>
+  <div class="filters" role="group" aria-label="Filter"><button data-filter="" aria-pressed="true"><span lang="en">All</span><span lang="fr">Toutes</span></button>{{FILTERS}}</div>
+  <div class="grid three" id="list">
+{{APPS}}
+  </div>
+  <p class="note"><span lang="en">The installers are not signed, so Windows SmartScreen may show a warning.</span><span lang="fr">Les installeurs ne sont pas signés : Windows SmartScreen peut afficher un avertissement.</span></p>
+</section>
+
+<section class="band" id="ai">
+  <h2><span lang="en">For people who work with AI</span><span lang="fr">Pour ceux qui travaillent avec l'IA</span></h2>
+  <div class="ai">
+    <div>{{AI_SHOT}}<h3>AI-Interact</h3>{{AI_TEXT}}<p class="acts"><a class="get" href="{{AI_REPO}}"><span lang="en">See the code</span><span lang="fr">Voir le code</span></a></p></div>
+    <ul class="lines">
+{{AI_TOOLS}}
+    </ul>
+  </div>
+</section>
+
+<section class="made" id="made">
+  <img src="img/portrait.webp" alt="Mr-Aurevo, drawn portrait" width="724" height="590" loading="lazy">
+  <div>
+    <h2><span lang="en">AI writes the code. I decide if it's good.</span><span lang="fr">L'IA écrit le code. Moi, je décide s'il est bon.</span></h2>
+    <p><span lang="en">I bring the ideas, try every app on a real PC, break what can be broken, and send it back until it works. Nothing is published before that.</span><span lang="fr">J'apporte les idées, j'essaie chaque app sur un vrai PC, je casse ce qui peut casser et je renvoie le travail jusqu'à ce que ça marche. Rien n'est publié avant.</span></p>
+    <p><span lang="en">Need a tool that doesn't exist? Tell me about it.</span><span lang="fr">Il te faut un outil qui n'existe pas ? Parle‑m'en.</span></p>
+    <p class="acts"><a class="btn light" href="{{DISCORD}}"><span lang="en">Write to me on Discord</span><span lang="fr">M'écrire sur Discord</span></a></p>
+  </div>
+</section>
+
+<section class="band duo">
+  <div>
+    <h2><span lang="en">Small projects</span><span lang="fr">Petits projets</span></h2>
+    <ul class="lines">
+{{SMALL}}
+    </ul>
+  </div>
+  <div>
+    <h2><span lang="en">Elsewhere</span><span lang="fr">Ailleurs</span></h2>
+    <ul class="lines">
+      <li><a href="{{LINUX}}"><b>Linux</b><span lang="en">The Linux apps live on the Mr-Aurevo-X profile for now.</span><span lang="fr">Les apps Linux sont pour l'instant sur le profil Mr-Aurevo-X.</span></a></li>
+      <li><a href="museum/"><b><span lang="en">The museum</span><span lang="fr">Le musée</span></b><span lang="en">Walk through every app in a 3D museum.</span><span lang="fr">Visite toutes les apps dans un musée en 3D.</span></a></li>
+      <li><a href="{{YOUTUBE}}"><b>YouTube</b><span lang="en">Videos about AI and the apps.</span><span lang="fr">Des vidéos sur l'IA et les apps.</span></a></li>
+      <li><a href="{{TIKTOK}}"><b>TikTok</b><span lang="en">The short version.</span><span lang="fr">La version courte.</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="support">
+  <h2><span lang="en">Support</span><span lang="fr">Soutenir</span></h2>
+  <p class="sub"><span lang="en">The apps are free and stay free. A crypto donation is optional and unlocks nothing. Check the network before you send, and copy the address here, never from a picture.</span><span lang="fr">Les apps sont gratuites et le restent. Un don en crypto est facultatif et ne débloque rien. Vérifie le réseau avant d'envoyer, et copie l'adresse ici, jamais depuis une image.</span></p>
+  <details><summary><span lang="en">Show the addresses</span><span lang="fr">Afficher les adresses</span></summary>
+  <ul class="wallets">
+{{WALLETS}}
+  </ul></details>
+</section>
+</main>
+
+<footer>
+  <img src="img/avatar.webp" alt="" width="40" height="40">
+  <p><span lang="en">Mr-Aurevo, Belgium. Made with AI, tested by a human.</span><span lang="fr">Mr-Aurevo, Belgique. Fait avec l'IA, testé par un humain.</span></p>
+  <nav aria-label="Links"><a href="{{GITHUB}}">GitHub</a><a href="{{YOUTUBE}}">YouTube</a><a href="{{TIKTOK}}">TikTok</a><a href="{{DISCORD}}">Discord</a></nav>
+</footer>
+
+<dialog id="zoom"><form method="dialog"><button aria-label="Close">×</button></form><img alt=""></dialog>
+<script src="site.js"></script>
+</body>
+</html>

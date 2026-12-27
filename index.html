@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mr-Aurevo: free apps for Windows</title>
+<meta name="description" content="Free Windows apps that run on your own PC. No account, no telemetry, open source. Made with AI, tested by a human.">
+<meta property="og:title" content="Mr-Aurevo">
+<meta property="og:description" content="Free Windows apps. Made with AI, tested by a human.">
+<meta property="og:image" content="https://mraurevo.github.io/img/share.jpg">
+<meta property="og:url" content="https://mraurevo.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0809">
+<link rel="icon" href="img/avatar.webp">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Barlow:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+<script>
+// Language: the last choice, else the browser's.
+{ let l; try { l = localStorage.getItem("lang"); } catch (_) {}
+  document.documentElement.lang = l || (navigator.language.startsWith("fr") ? "fr" : "en"); }
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#top"><img src="img/avatar.webp" alt="" width="40" height="40">Mr-Aurevo</a>
+  <nav aria-label="Sections">
+    <a href="#apps"><span lang="en">Apps</span><span lang="fr">Apps</span></a>
+    <a href="#ai"><span lang="en">AI tools</span><span lang="fr">Outils IA</span></a>
+    <a href="#made"><span lang="en">How it's made</span><span lang="fr">Fabrication</span></a>
+    <a href="#support"><span lang="en">Support</span><span lang="fr">Soutenir</span></a>
+  </nav>
+  <div class="lang"><button data-lang="en">EN</button><button data-lang="fr">FR</button></div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <picture><source media="(max-width:700px)" srcset="img/city-phone.webp"><img class="city" src="img/city.webp" alt=""></picture>
+  <div class="in">
+    <h1><img src="img/name.webp" alt="Mr-Aurevo" width="747" height="183"></h1>
+    <img class="drip" src="img/drip.webp" alt="" width="432" height="168">
+    <p class="lede"><span lang="en">Free apps for Windows. Made with AI, tested by a human.</span><span lang="fr">Des apps gratuites pour Windows. Faites avec l'IA, testées par un humain.</span></p>
+    <p class="cta"><a class="btn" href="#apps"><span lang="en">See the apps</span><span lang="fr">Voir les apps</span></a><a class="btn ghost" href="https://github.com/MrAurevo">GitHub</a></p>
+  </div>
+</section>
+
+<section class="promise" aria-label="Promises">
+  <p><b><span lang="en">No account</span><span lang="fr">Sans compte</span></b><span lang="en">Install it, open it, use it.</span><span lang="fr">Tu installes, tu ouvres, tu utilises.</span></p>
+  <p><b><span lang="en">No telemetry</span><span lang="fr">Sans télémétrie</span></b><span lang="en">Nothing about you is sent to me.</span><span lang="fr">Rien sur toi ne m'est envoyé.</span></p>
+  <p><b><span lang="en">Open source</span><span lang="fr">Code ouvert</span></b><span lang="en">Anyone can read the code.</span><span lang="fr">Tout le monde peut lire le code.</span></p>
+</section>
+
+<section class="band feature" id="apps">
+  <button class="shot" data-shot="dashboard" aria-label="Dashboard: enlarge the screenshot"><img src="img/shots/dashboard.webp" alt="Dashboard" loading="eager"></button>
+  <div>
+    <h2>Dashboard</h2>
+    <p lang="en">Your PC at a glance: processor, graphics card, memory, fans, storage, battery and network, live. It reads the sensors and never changes a setting.</p><p lang="fr">Ton PC d'un coup d'œil : processeur, carte graphique, mémoire, ventilateurs, stockage, batterie et réseau, en direct. Il lit les capteurs et ne change aucun réglage.</p>
+    <p class="acts"><a class="btn" href="https://github.com/Mr-Aurevo-X/Dashboard/releases/latest" aria-label="Download Dashboard"><span lang="en">Download</span><span lang="fr">Télécharger</span></a><a href="https://github.com/Mr-Aurevo-X/Dashboard"><span lang="en">Details</span><span lang="fr">Détails</span></a></p>
+  </div>
+</section>
+
+<section class="band">
+  <h2>PC Command</h2>
+  <p class="sub"><span lang="en">Four toolboxes for looking after a Windows PC. They ask for administrator rights.</span><span lang="fr">Quatre boîtes à outils pour entretenir un PC Windows. Elles demandent les droits d'administrateur.</span></p>
+  <div class="grid two">
+<article><button class="shot" data-shot="hub-systeme" aria-label="System: enlarge the screenshot"><img src="img/shots/hub-systeme.webp" alt="System" loading="lazy"></button><div class="body"><h3><img class="icon" src="img/icons/hub-systeme.webp" alt="" width="40" height="40" loading="lazy"><span lang="en">System</span><span lang="fr">Système</span></h3><p lang="en">Cleanup, disk map, memory, processes and clean uninstall.</p><p lang="fr">Ménage, carte du disque, mémoire, processus et désinstallation propre.</p><p class="acts"><a class="get" href="https://github.com/Mr-Aurevo-X/Hub-Systeme/releases/latest" aria-label="Download PC Command System"><span lang="en">Download</span><span lang="fr">Télécharger</span></a><a href="https://github.com/Mr-Aurevo-X/Hub-Systeme"><span lang="en">Details</span><span lang="fr">Détails</span></a></p></div></article>
+<article><button class="shot" data-shot="hub-reseau" aria-label="Network: enlarge the screenshot"><img src="img/shots/hub-reseau.webp" alt="Network" loading="lazy"></button><div class="body"><h3><img class="icon" src="img/icons/hub-reseau.webp" alt="" width="40" height="40" loading="lazy"><span lang="en">Network</span><span lang="fr">Réseau</span></h3><p lang="en">Firewall, DNS, live connections, traffic alerts and Wi-Fi profiles.</p><p lang="fr">Pare-feu, DNS, connexions en direct, alertes de trafic et profils Wi-Fi.</p><p class="acts"><a class="get" href="https://github.com/Mr-Aurevo-X/Hub-Reseau/releases/latest" aria-label="Download PC Command Network"><span lang="en">Download</span><span lang="fr">Télécharger</span></a><a href="https://github.com/Mr-Aurevo-X/Hub-Reseau"><span lang="en">Details</span><span lang="fr">Détails</span></a></p></div></article>
+<article><button class="shot" data-shot="hub-securite" aria-label="Security: enlarge the screenshot"><img src="img/shots/hub-securite.webp" alt="Security" loading="lazy"></button><div class="body"><h3><img class="icon" src="img/icons/hub-securite.webp" alt="" width="40" height="40" loading="lazy"><span lang="en">Security</span><span lang="fr">Sécurité</span></h3><p lang="en">File permissions, certificates, Git repositories and a Windows audit. Not an antivirus.</p><p lang="fr">Droits des fichiers, certificats, dépôts Git et audit de Windows. Ce n'est pas un antivirus.</p><p class="acts"><a class="get" href="https://github.com/Mr-Aurevo-X/Hub-Securite/releases/latest" aria-label="Download PC Command Security"><span lang="en">Download</span><span lang="fr">Télécharger</span></a><a href="https://github.com/Mr-Aurevo-X/Hub-Securite"><span lang="en">Details</span><span lang="fr">Détails</span></a></p></div></article>
+<article><button class="shot" data-shot="hub-utilitaires" aria-label="Utilities: enlarge the screenshot"><img src="img/shots/hub-utilitaires.webp" alt="Utilities" loading="lazy"></button><div class="body"><h3><img class="icon" src="img/icons/hub-utilitaires.webp" alt="" width="40" height="40" loading="lazy"><span lang="en">Utilities</span><span lang="fr">Utilitaires</span></h3><p lang="en">Text, clipboard, passwords, PDF, archives, batch rename and images.</p><p lang="fr">Texte, presse-papiers, mots de passe, PDF, archives, renommage en lot et images.</p><p class="acts"><a class="get" href="https://github.com/Mr-Aurevo-X/Hub-Utilitaires/releases/latest" aria-label="Download PC Command Utilities"><span lang="en">Download</span><span lang="fr">Télécharger</span></a><a href="https://github.com/Mr-Aurevo-X/Hub-Utilitaires"><span lang="en">Details</span><span lang="fr">Détails</span></a></p></div></article>
+  </div>
+</section>
+
+<section class="band">
+  <h2><span lang="en">One app, one job</span><span lang="fr">Une app, une tâche</span></h2>
+  <div class="filters" role="group" aria-label="Filter"><button data-filter="" aria-pressed="true"><span lang="en">All</span><span lang="fr">Toutes</span></button><button data-filter="tools" aria-pressed="false"><span lang="en">Everyday tools</span><span lang="fr">Outils du quotidien</span></button><button data-filter="privacy" aria-pressed="false"><span lang="en">Privacy</span><span lang="fr">Vie privée</span></button><button data-filter="news" aria-pressed="false"><span lang="en">News</span><span lang="fr">Actualités</span></button><button data-filter="play" aria-pressed="false"><span lang="en">Games and fun</span><span lang="fr">Jeux et détente</span></button></div>
+  <div class="grid three" id="list">
+<article data-cat="tools"><button class="shot" data-shot="qrtools" aria-label="QrTools: enlarge the screenshot"><img src="img/shots/qrtools.webp" alt="QrTools" loading="lazy"></button><div class="body"><h3><img class="icon" src="img/icons/qrtools.webp" alt="" width="40" height="40" loading="lazy">QrTools</h3><p lang="en">QR codes for text, links, Wi-Fi and contacts, one by one or in batches.</p><p lang="fr">Codes QR pour du texte, un lien, le Wi-Fi ou un contact, un par un ou en lot.</p><p class="acts"><a class="get" href="https://github.com/Mr-Aurevo-X/QrTools/releases/latest" aria-label="Download QrTools"><span lang="en">Download</span><span lang="fr">Télécharger</span></a><a href="https://github.com/Mr-Aurevo-X/QrTools"><span lang="en">Details</span><span lang="fr">Détails</span></a></p></div></article>
+<article data-cat="tools"><button class="shot" data-shot="unitconvert" aria-label="UnitConvert: enlarge the screenshot"><img src="img/shots/unitconvert.webp" alt="UnitConvert" loading="lazy"></button><div class="body"><h3><img class="icon" src="img/icons/unitconvert.webp" alt="" width="40" height="40" loading="lazy">UnitConvert</h3><p lang="en">Units and currencies, with European Central Bank rates kept for offline use.</p><p lang="fr">Unités et devises, avec les taux de la Banque centrale européenne gardés hors ligne.</p><p class="acts"><a class="get" href="https://github.com/Mr-Aurevo-X/UnitConvert/releases/latest" aria-label="Download UnitConvert"><span lang="en">Download</span><span lang="fr">Télécharger</span></a><a href="https://github.com/Mr-Aurevo-X/UnitConvert"><span lang="en">Details</span><span lang="fr">Détails</span></a></p></div></article>
+<article data-cat="tools"><button class="shot" data-shot="timetools" aria-label="TimeTools: enlarge the screenshot"><img src="img/shots/timetools.webp" alt="TimeTools" loading="lazy"></button><div class="body"><h3><img class="icon" src="img/icons/timetools.webp" alt="" width="40" height="40" loading="lazy">TimeTools</h3><p lang="en">Timestamp converter, stopwatch with laps, timers and Pomodoro.</p><p lang="fr">Convertisseur d'horodatage, chronomètre, minuteurs et Pomodoro.</p><p class="acts"><a class="get" href="https://github.com/Mr-Aurevo-X/TimeTools/releases/latest" aria-label="Download TimeTools"><span lang="en">Download</span><span lang="fr">Télécharger</span></a><a href="https://github.com/Mr-Aurevo-X/TimeTools"><span lang="en">Details</span><span lang="fr">Détails</span></a></p></div></article>
+<article data-cat="tools"><button class="shot" data-shot="localdock" aria-label="LocalDock: enlarge the screenshot"><img src="img/shots/localdock.webp" alt="LocalDock" loading="lazy"></button><div class="body"><h3><img class="icon" src="img/icons/localdock.webp" alt="" width="40" height="40" loading="lazy">LocalDock</h3><p lang="en">Starts and stops your development servers, and shows every open local port.</p><p lang="fr">Lance et arrête tes serveurs de développement, et montre chaque port local ouvert.</p><p class="acts"><a class="get" href="https://github.com/Mr-Aurevo-X/LocalDock/releases/latest" aria-label="Download LocalDock"><span lang="en">Download</span><span lang="fr">Télécharger</span></a><a href="https://github.com/Mr-Aurevo-X/LocalDock"><span lang="en">Details</span><span lang="fr">Détails</span></a></p></div></article>
+<article data-cat="privacy"><button class="shot" data-shot="pixclean" aria-label="PixClean: enlarge the screenshot"><img src="img/shots/pixclean.webp" alt="PixClean" loading="lazy"></button><div class="body"><h3><img class="icon" src="img/icons/pixclean.webp" alt="" width="40" height="40" loading="lazy">PixClean</h3><p lang="en">Removes the location and camera data hidden in your photos, without touching the image.</p><p lang="fr">Retire la position et les données d'appareil cachées dans tes photos, sans toucher à l'image.</p><p class="acts"><a class="get" href="https://github.com/Mr-Aurevo-X/PixClean/releases/latest" aria-label="Download PixClean"><span lang="en">Download</span><span lang="fr">Télécharger</span></a><a href="https://github.com/Mr-Aurevo-X/PixClean"><span lang="en">Details</span><span lang="fr">Détails</span></a></p></div></article>
+<article data-cat="privacy"><button class="shot" data-shot="localcrypt" aria-label="LocalCrypt: enlarge the screenshot"><img src="img/shots/localcrypt.webp" alt="LocalCrypt" loading="lazy"></button><div class="body"><h3>LocalCrypt</h3><p lang="en">Encrypts text and files with AES-256-GCM, and keeps your keys in an encrypted vault.</p><p lang="fr">Chiffre textes et fichiers en AES-256-GCM, et garde tes clés dans un coffre chiffré.</p><p class="acts"><a class="get" href="https://github.com/Mr-Aurevo-X/LocalCrypt/releases/latest" aria-label="Download LocalCrypt"><span lang="en">Download</span><span lang="fr">Télécharger</span></a><a href="https://github.com/Mr-Aurevo-X/LocalCrypt"><span lang="en">Details</span><span lang="fr">Détails</span></a></p></div></article>
+<article data-cat="news"><button class="shot" data-shot="pluriview" aria-label="PluriView: enlarge the screenshot"><img src="img/shots/pluriview.webp" alt="PluriView" loading="lazy"></button><div class="body"><h3><img class="icon" src="img/icons/pluriview.webp" alt="" width="40" height="40" loading="lazy">PluriView</h3><p lang="en">News from Belgium, France, Luxembourg, the EU and the world, grouped by story.</p><p lang="fr">L'actualité de Belgique, de France, du Luxembourg, de l'UE et du monde, regroupée par sujet.</p><p class="acts"><a class="get" href="https://github.com/Mr-Aurevo-X/PluriView-Releases/releases/latest" aria-label="Download PluriView"><span lang="en">Download</span><span lang="fr">Télécharger</span></a><a href="https://github.com/Mr-Aurevo-X/PluriView-Releases"><span lang="en">Details</span><span lang="fr">Détails</span></a></p></div></article>
+<article data-cat="news"><button class="shot" data-shot="gamingview" aria-label="GamingView: enlarge the screenshot"><img src="img/shots/gamingview.webp" alt="GamingView" loading="lazy"></button><div class="body"><h3><img class="icon" src="img/icons/gamingview.webp" alt="" width="40" height="40" loading="lazy">GamingView</h3><p lang="en">A daily digest of games, AI, computing and hardware news.</p><p lang="fr">Le journal du jeu vidéo, de l'IA, de l'informatique et du matériel.</p><p class="acts"><a class="get" href="https://github.com/Mr-Aurevo-X/GamingView-Releases/releases/latest" aria-label="Download GamingView"><span lang="en">Download</span><span lang="fr">Télécharger</span></a><a href="https://github.com/Mr-Aurevo-X/GamingView-Releases"><span lang="en">Details</span><span lang="fr">Détails</span></a></p></div></article>
+<article data-cat="news"><button class="shot" data-shot="cryptoview" aria-label="CryptoView: enlarge the screenshot"><img src="img/shots/cryptoview.webp" alt="CryptoView" loading="lazy"></button><div class="body"><h3><img class="icon" src="img/icons/cryptoview.webp" alt="" width="40" height="40" loading="lazy">CryptoView</h3><p lang="en">Crypto news and prices in one local reader.</p><p lang="fr">Actualités et cours des cryptomonnaies dans un lecteur local.</p><p class="acts"><a class="get" href="https://github.com/Mr-Aurevo-X/CryptoView-Releases/releases/latest" aria-label="Download CryptoView"><span lang="en">Download</span><span lang="fr">Télécharger</span></a><a href="https://github.com/Mr-Aurevo-X/CryptoView-Releases"><span lang="en">Details</span><span lang="fr">Détails</span></a></p></div></article>
+<article data-cat="play"><button class="shot" data-shot="gamechangelog" aria-label="GameChangelog: enlarge the screenshot"><img src="img/shots/gamechangelog.webp" alt="GameChangelog" loading="lazy"></button><div class="body"><h3><img class="icon" src="img/icons/gamechangelog.webp" alt="" width="40" height="40" loading="lazy">GameChangelog</h3><p lang="en">Patch notes and server status for your Steam games.</p><p lang="fr">Notes de mise à jour et état des serveurs de tes jeux Steam.</p><p class="acts"><a class="get" href="https://github.com/Mr-Aurevo-X/GameChangelog/releases/latest" aria-label="Download GameChangelog"><span lang="en">Download</span><span lang="fr">Télécharger</span></a><a href="https://github.com/Mr-Aurevo-X/GameChangelog"><span lang="en">Details</span><span lang="fr">Détails</span></a></p></div></article>
+<article data-cat="play"><button class="shot" data-shot="softtunes" aria-label="SoftTunes: enlarge the screenshot"><img src="img/shots/softtunes.webp" alt="SoftTunes" loading="lazy"></button><div class="body"><h3><img class="icon" src="img/icons/softtunes.webp" alt="" width="40" height="40" loading="lazy">SoftTunes</h3><p lang="en">Gets Windows ready for a game session and measures FPS. Every change can be undone.</p><p lang="fr">Prépare Windows pour une session de jeu et mesure les FPS. Chaque changement s'annule.</p><p class="acts"><a class="get" href="https://github.com/Mr-Aurevo-X/SoftTunes/releases/latest" aria-label="Download SoftTunes"><span lang="en">Download</span><span lang="fr">Télécharger</span></a><a href="https://github.com/Mr-Aurevo-X/SoftTunes"><span lang="en">Details</span><span lang="fr">Détails</span></a></p></div></article>
+<article data-cat="play"><button class="shot" data-shot="voidblob" aria-label="VoidBlob: enlarge the screenshot"><img src="img/shots/voidblob.webp" alt="VoidBlob" loading="lazy"></button><div class="body"><h3><img class="icon" src="img/icons/voidblob.webp" alt="" width="40" height="40" loading="lazy">VoidBlob</h3><p lang="en">A little blob on your desktop that reacts to your PC's memory, processor and disk.</p><p lang="fr">Une petite créature sur ton bureau qui réagit à la mémoire, au processeur et au disque.</p><p class="acts"><a class="get" href="https://github.com/Mr-Aurevo-X/VoidBlob/releases/latest" aria-label="Download VoidBlob"><span lang="en">Download</span><span lang="fr">Télécharger</span></a><a href="https://github.com/Mr-Aurevo-X/VoidBlob"><span lang="en">Details</span><span lang="fr">Détails</span></a></p></div></article>
+  </div>
+  <p class="note"><span lang="en">The installers are not signed, so Windows SmartScreen may show a warning.</span><span lang="fr">Les installeurs ne sont pas signés : Windows SmartScreen peut afficher un avertissement.</span></p>
+</section>
+
+<section class="band" id="ai">
+  <h2><span lang="en">For people who work with AI</span><span lang="fr">Pour ceux qui travaillent avec l'IA</span></h2>
+  <div class="ai">
+    <div><button class="shot" data-shot="ai-interact" aria-label="AI-Interact: enlarge the screenshot"><img src="img/shots/ai-interact.webp" alt="AI-Interact" loading="lazy"></button><h3>AI-Interact</h3><p lang="en">See what your AI assistants do, check it, undo it, and make them work together. For Claude Code, Codex and others. Source code only for now.</p><p lang="fr">Vois ce que font tes assistants IA, vérifie-le, annule-le et fais-les travailler ensemble. Pour Claude Code, Codex et d'autres. Code source seulement pour l'instant.</p><p class="acts"><a class="get" href="https://github.com/Mr-Aurevo-X/AI-Interact"><span lang="en">See the code</span><span lang="fr">Voir le code</span></a></p></div>
+    <ul class="lines">
+<li><a href="https://github.com/Mr-Aurevo-X/agent-aftercare"><b>agent-aftercare</b><span lang="en">Six skills for after the work: what the AI did, what it forgot, how to undo it.</span><span lang="fr">Six skills pour l'après : ce que l'IA a fait, ce qu'elle a oublié, comment l'annuler.</span></a></li>
+<li><a href="https://github.com/Mr-Aurevo-X/pc-blame"><b>pc-blame</b><span lang="en">Finds what changed just before your PC started to misbehave.</span><span lang="fr">Trouve ce qui a changé juste avant que ton PC se mette à dérailler.</span></a></li>
+<li><a href="https://github.com/Mr-Aurevo-X/if-my-pc-dies"><b>if-my-pc-dies</b><span lang="en">Lists what you would lose if your PC died tonight.</span><span lang="fr">Liste ce que tu perdrais si ton PC mourait ce soir.</span></a></li>
+<li><a href="https://github.com/Mr-Aurevo-X/describe-a-voice"><b>describe-a-voice</b><span lang="en">Describe a voice in words, get it, and make it speak offline.</span><span lang="fr">Décris une voix avec des mots, obtiens-la et fais-la parler hors ligne.</span></a></li>
+<li><a href="https://github.com/Mr-Aurevo-X/ai-brain-visualizer"><b>AI Brain</b><span lang="en">A live 3D view of what your coding agents are doing.</span><span lang="fr">Une vue 3D en direct de ce que font tes agents de code.</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="made" id="made">
+  <img src="img/portrait.webp" alt="Mr-Aurevo, drawn portrait" width="724" height="590" loading="lazy">
+  <div>
+    <h2><span lang="en">AI writes the code. I decide if it's good.</span><span lang="fr">L'IA écrit le code. Moi, je décide s'il est bon.</span></h2>
+    <p><span lang="en">I bring the ideas, try every app on a real PC, break what can be broken, and send it back until it works. Nothing is published before that.</span><span lang="fr">J'apporte les idées, j'essaie chaque app sur un vrai PC, je casse ce qui peut casser et je renvoie le travail jusqu'à ce que ça marche. Rien n'est publié avant.</span></p>
+    <p><span lang="en">Need a tool that doesn't exist? Tell me about it.</span><span lang="fr">Il te faut un outil qui n'existe pas ? Parle‑m'en.</span></p>
+    <p class="acts"><a class="btn light" href="https://discord.com/users/406891052516114442"><span lang="en">Write to me on Discord</span><span lang="fr">M'écrire sur Discord</span></a></p>
+  </div>
+</section>
+
+<section class="band duo">
+  <div>
+    <h2><span lang="en">Small projects</span><span lang="fr">Petits projets</span></h2>
+    <ul class="lines">
+<li><a href="https://github.com/Mr-Aurevo-X/install-receipt"><b>Install Receipt</b><span lang="en">A receipt after every install: what the program really added to your PC.</span><span lang="fr">Un ticket après chaque installation : ce que le programme a vraiment ajouté.</span></a></li>
+<li><a href="https://github.com/Mr-Aurevo-X/pidtown"><b>Pidtown</b><span lang="en">Your PC as a 3D city, where every running program is a building.</span><span lang="fr">Ton PC en ville 3D, où chaque programme ouvert est un immeuble.</span></a></li>
+<li><a href="https://github.com/Mr-Aurevo-X/overwrapped"><b>Overwrapped</b><span lang="en">Send a message that has to be unwrapped by hand, in the browser.</span><span lang="fr">Envoie un message à déballer à la main, dans le navigateur.</span></a></li>
+<li><a href="https://github.com/Mr-Aurevo-X/Mr-X-Sentinel"><b>Mr-X-Sentinel</b><span lang="en">A Discord protection bot you host yourself, with a web dashboard.</span><span lang="fr">Un bot de protection Discord à héberger soi-même, avec un tableau de bord web.</span></a></li>
+    </ul>
+  </div>
+  <div>
+    <h2><span lang="en">Elsewhere</span><span lang="fr">Ailleurs</span></h2>
+    <ul class="lines">
+      <li><a href="https://github.com/Mr-Aurevo-X#user-content-linux"><b>Linux</b><span lang="en">The Linux apps live on the Mr-Aurevo-X profile for now.</span><span lang="fr">Les apps Linux sont pour l'instant sur le profil Mr-Aurevo-X.</span></a></li>
+      <li><a href="museum/"><b><span lang="en">The museum</span><span lang="fr">Le musée</span></b><span lang="en">Walk through every app in a 3D museum.</span><span lang="fr">Visite toutes les apps dans un musée en 3D.</span></a></li>
+      <li><a href="https://www.youtube.com/@MrAurevoYT"><b>YouTube</b><span lang="en">Videos about AI and the apps.</span><span lang="fr">Des vidéos sur l'IA et les apps.</span></a></li>
+      <li><a href="https://www.tiktok.com/@mraurevo"><b>TikTok</b><span lang="en">The short version.</span><span lang="fr">La version courte.</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="support">
+  <h2><span lang="en">Support</span><span lang="fr">Soutenir</span></h2>
+  <p class="sub"><span lang="en">The apps are free and stay free. A crypto donation is optional and unlocks nothing. Check the network before you send, and copy the address here, never from a picture.</span><span lang="fr">Les apps sont gratuites et le restent. Un don en crypto est facultatif et ne débloque rien. Vérifie le réseau avant d'envoyer, et copie l'adresse ici, jamais depuis une image.</span></p>
+  <details><summary><span lang="en">Show the addresses</span><span lang="fr">Afficher les adresses</span></summary>
+  <ul class="wallets">
+<li><b>BTC</b><span>Bitcoin</span><code>bc1ql2wj4spehf2zu40329lspr9a3thzuy9gyy4xm7</code><button data-copy="bc1ql2wj4spehf2zu40329lspr9a3thzuy9gyy4xm7" aria-label="Copy the BTC address on Bitcoin"><span lang="en">Copy</span><span lang="fr">Copier</span></button></li>
+<li><b>ETH</b><span>Ethereum</span><code>0x21daa0434976FDA8C4Ce6fA494602e734f051e21</code><button data-copy="0x21daa0434976FDA8C4Ce6fA494602e734f051e21" aria-label="Copy the ETH address on Ethereum"><span lang="en">Copy</span><span lang="fr">Copier</span></button></li>
+<li><b>HYPE</b><span>Hyperliquid (EVM)</span><code>0x21daa0434976FDA8C4Ce6fA494602e734f051e21</code><button data-copy="0x21daa0434976FDA8C4Ce6fA494602e734f051e21" aria-label="Copy the HYPE address on Hyperliquid (EVM)"><span lang="en">Copy</span><span lang="fr">Copier</span></button></li>
+<li><b>SOL</b><span>Solana</span><code>E1MoayFrzC6Phe4g17Qfswub8hk1ytnp8Db8qguqPdv1</code><button data-copy="E1MoayFrzC6Phe4g17Qfswub8hk1ytnp8Db8qguqPdv1" aria-label="Copy the SOL address on Solana"><span lang="en">Copy</span><span lang="fr">Copier</span></button></li>
+<li><b>USDT</b><span>Tron (TRC-20)</span><code>TKVvKinR4Ksrs2f8AN5NuVeysmizmh42Ch</code><button data-copy="TKVvKinR4Ksrs2f8AN5NuVeysmizmh42Ch" aria-label="Copy the USDT address on Tron (TRC-20)"><span lang="en">Copy</span><span lang="fr">Copier</span></button></li>
+<li><b>USDC</b><span>Solana</span><code>E1MoayFrzC6Phe4g17Qfswub8hk1ytnp8Db8qguqPdv1</code><button data-copy="E1MoayFrzC6Phe4g17Qfswub8hk1ytnp8Db8qguqPdv1" aria-label="Copy the USDC address on Solana"><span lang="en">Copy</span><span lang="fr">Copier</span></button></li>
+<li><b>BCH</b><span>Bitcoin Cash</span><code>bitcoincash:qrdwzcg372fvahkk0rz7y8mrr0fnaw2ygg5fk6mfke</code><button data-copy="bitcoincash:qrdwzcg372fvahkk0rz7y8mrr0fnaw2ygg5fk6mfke" aria-label="Copy the BCH address on Bitcoin Cash"><span lang="en">Copy</span><span lang="fr">Copier</span></button></li>
+<li><b>LTC</b><span>Litecoin</span><code>ltc1qmnm2j2nn59ycnhk3x0t33c24fpxlxjxrxha2mj</code><button data-copy="ltc1qmnm2j2nn59ycnhk3x0t33c24fpxlxjxrxha2mj" aria-label="Copy the LTC address on Litecoin"><span lang="en">Copy</span><span lang="fr">Copier</span></button></li>
+<li><b>DOGE</b><span>Dogecoin</span><code>D7649yHmrYMCGcfFfoKVxyAAot45HCmAVp</code><button data-copy="D7649yHmrYMCGcfFfoKVxyAAot45HCmAVp" aria-label="Copy the DOGE address on Dogecoin"><span lang="en">Copy</span><span lang="fr">Copier</span></button></li>
+<li><b>XRP</b><span>XRP Ledger</span><code>rEtVrJSb3BTANFKT2aTCS9jUahp74v3U6K</code><button data-copy="rEtVrJSb3BTANFKT2aTCS9jUahp74v3U6K" aria-label="Copy the XRP address on XRP Ledger"><span lang="en">Copy</span><span lang="fr">Copier</span></button></li>
+<li><b>XLM</b><span>Stellar</span><code>GDISSPFVTPNKMVMX5OSNJBLS2DYBMP4ZTBPRSORHWXI4NJHFS5KKSBRN</code><button data-copy="GDISSPFVTPNKMVMX5OSNJBLS2DYBMP4ZTBPRSORHWXI4NJHFS5KKSBRN" aria-label="Copy the XLM address on Stellar"><span lang="en">Copy</span><span lang="fr">Copier</span></button></li>
+  </ul></details>
+</section>
+</main>
+
+<footer>
+  <img src="img/avatar.webp" alt="" width="40" height="40">
+  <p><span lang="en">Mr-Aurevo, Belgium. Made with AI, tested by a human.</span><span lang="fr">Mr-Aurevo, Belgique. Fait avec l'IA, testé par un humain.</span></p>
+  <nav aria-label="Links"><a href="https://github.com/MrAurevo">GitHub</a><a href="https://www.youtube.com/@MrAurevoYT">YouTube</a><a href="https://www.tiktok.com/@mraurevo">TikTok</a><a href="https://discord.com/users/406891052516114442">Discord</a></nav>
+</footer>
+
+<dialog id="zoom"><form method="dialog"><button aria-label="Close">×</button></form><img alt=""></dialog>
+<script src="site.js"></script>
+</body>
+</html>

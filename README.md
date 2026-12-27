@@ -1,0 +1,17 @@
+# MrAurevo.github.io
+
+The Mr-Aurevo website: [mraurevo.github.io](https://mraurevo.github.io)
+
+Static page on GitHub Pages. No framework, no tracking.
+
+| File | Role |
+|---|---|
+| `catalogue.py` | The apps, their descriptions, links and donation addresses. **Edit this one.** |
+| `template.html`, `style.css`, `site.js` | Text, look and behaviour of the page |
+| `build.py` | Writes `index.html`, and the organisation page if `../MrAurevo-profile` exists |
+| `museum/` | The 3D museum, with its own list in `museum/index.html` |
+| `img/` | Pictures, icons and screenshots, shared by both |
+
+After an edit, run `python build.py`.
+
+When a repository moves to the organisation, add its name to `MOVED` in `catalogue.py`.
