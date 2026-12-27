@@ -34,6 +34,23 @@
     });
   }
 
+  // The head opens a video: by pointing at it with a mouse, or with a tap or the keyboard. Nothing loads before that.
+  const head = document.querySelector(".head"), face = head.querySelector(".face"), peek = head.querySelector(".peek");
+  let opening = 0;
+  const show = (on) => {
+    clearTimeout(opening);
+    if (on === head.classList.contains("open")) return;
+    head.classList.toggle("open", on);
+    face.setAttribute("aria-expanded", on);
+    if (on) { peek.poster = peek.dataset.poster; peek.play().catch(() => {}); } else peek.pause();
+  };
+  head.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") opening = setTimeout(show, 120, true); });
+  head.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") show(false); });
+  head.addEventListener("click", (e) => { if (e.pointerType !== "mouse") show(!head.classList.contains("open")); });
+  document.addEventListener("pointerdown", (e) => { if (!head.contains(e.target)) show(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") show(false); });
+  new IntersectionObserver(([e]) => { if (!e.isIntersecting) show(false); }).observe(head);
+
   // The email address, put back together here to slow down spam robots.
   all("[data-domain]").forEach((a) => {
     const mail = a.dataset.name + "@" + a.dataset.domain, copy = a.nextElementSibling;

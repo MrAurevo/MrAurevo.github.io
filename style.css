@@ -19,15 +19,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-he
 
 .top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:28px;padding:8px max(20px,calc((100% - 1240px)/2));background:#130c13f2;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:12px;font:700 24px "Barlow Condensed",sans-serif;text-decoration:none;white-space:nowrap}
-/* The code scrolls inside the left glass; hero.js starts and stops it. Pointing at the picture enlarges it. */
-.face{position:absolute;z-index:2;left:max(20px,calc((100% - 1560px)/2));bottom:20px;width:clamp(96px,19vw,270px);aspect-ratio:1;border-radius:50%;overflow:hidden;transform-origin:0 100%;transition:transform .25s;box-shadow:0 0 0 2px #f0b45a99,0 8px 22px #000b}.face img{display:block;width:100%;height:100%}
+/* The code scrolls inside the left glass; hero.js starts and stops it. */
+.head{--d:clamp(96px,19vw,270px);position:absolute;z-index:2;left:max(20px,calc((100% - 1560px)/2));bottom:20px;width:var(--d);height:var(--d)}
+.face{position:relative;display:block;width:100%;height:100%;padding:0;border:0;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px #f0b45a99,0 8px 22px #000b}.face img{display:block;width:100%;height:100%}
 .life i{position:absolute;left:28.1%;top:35.6%;width:16.6%;height:10.8%;overflow:hidden;transform:rotate(.8deg);-webkit-mask:linear-gradient(#0000,#000 14%,#000 86%,#0000);mask:linear-gradient(#0000,#000 14%,#000 86%,#0000)}
 .life b{display:block;height:381.3%;background:url(img/lens.webp) 0 0/100% auto repeat-y;animation:lens 9s linear infinite paused}.life.run b{animation-play-state:running}
 /* The orange eye: a faint, uneven flicker. */
 .life::after{content:"";position:absolute;left:55.9%;top:34%;width:11.4%;height:11.4%;border-radius:50%;background:radial-gradient(circle,#ffe9a8 0 5%,#ffb032cc 14%,#ff8a1f55 34%,#ff7a1000 70%);mix-blend-mode:screen;opacity:0;animation:eye 4.5s linear infinite paused}.life.run::after{animation-play-state:running}
 @keyframes eye{0%,100%{opacity:0}9%{opacity:.3}13%{opacity:.08}17%{opacity:.38}30%{opacity:.14}46%{opacity:.32}50%{opacity:0}53%{opacity:.42}57%{opacity:.16}74%{opacity:.34}88%{opacity:.06}}
 @keyframes lens{to{transform:translateY(-73.77%)}}
-@media(hover:hover){.face:hover{transform:scale(1.6)}}
+/* Pointing at the head (or tapping it) opens a video screen out of it; site.js adds .open. */
+.peek{position:absolute;left:0;bottom:0;display:block;width:min(680px,calc(100vw - 40px));max-width:none;height:auto;aspect-ratio:16/9;background:#000;border:2px solid #f0b45a99;visibility:hidden;opacity:0;clip-path:circle(calc(var(--d)/2) at calc(var(--d)/2) calc(100% - var(--d)/2));transition:clip-path .4s ease-in,opacity .15s .25s,visibility 0s .4s}
+.head.open .face{box-shadow:none}
+.head.open .peek{visibility:visible;opacity:1;clip-path:circle(125% at calc(var(--d)/2) calc(100% - var(--d)/2));transition:clip-path .6s ease-out,opacity .15s}
 .top nav{display:flex;gap:6px;margin-left:auto}
 .top nav a{flex:none;padding:10px 12px;text-decoration:none;color:var(--soft);white-space:nowrap}
 .top nav a:hover{color:#fff}
@@ -146,7 +150,7 @@ dialog button{width:48px;height:48px;background:#000c;font-size:30px;line-height
 @media(max-width:900px){.three{grid-template-columns:repeat(2,minmax(0,1fr))}.feature article,.ai,.duo,.made,.sides{grid-template-columns:minmax(0,1fr)}
 .big{width:100%;max-width:560px;margin:auto}}
 @media(max-width:700px){.top{flex-wrap:wrap;gap:0 12px;padding-bottom:0}.lang{margin-left:auto}.top nav{order:3;width:100%;margin:0 -12px;overflow-x:auto}html{scroll-padding-top:112px}
-.hero{min-height:600px}.hero .in{margin-bottom:72px}.face{bottom:14px}.promise{grid-template-columns:minmax(0,1fr);gap:16px}
+.hero{min-height:600px}.hero .in{margin-bottom:72px}.head{bottom:14px}.promise{grid-template-columns:minmax(0,1fr);gap:16px}
 .wallets li{grid-template-columns:60px minmax(0,1fr) auto}.wallets code{grid-column:1/-1;grid-row:2}}
 @media(max-width:560px){.row{grid-template-columns:104px minmax(0,1fr);gap:14px}.two,.three{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.peek,.head.open .peek{transition:none}}
