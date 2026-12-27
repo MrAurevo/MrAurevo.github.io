@@ -67,40 +67,43 @@ def page():
     return html
 
 
-def badge(r):
-    return f'<img src="https://img.shields.io/github/v/release/{c.owner(r)}/{r}?style=flat-square&label=&color=b3261e" alt="latest version">'
+RAW = "https://raw.githubusercontent.com/MrAurevo/.github/main/profile"
+CHAT = [
+    ("AI", "The app is finished. It works perfectly."), ("Human", "Did you open it?"),
+    ("AI", "The code is beautiful."), ("Human", "That is not what I asked."),
+    ("AI", "Fixed. 214 lines changed."), ("Human", "It was one button."),
+    ("AI", "It is a very good button now."), ("Human", "OK. Ship it."),
+]
 
 
-def table(rows):
-    out = ["| App | What it does | Download |", "|---|---|---|"]
-    return "\n".join(out + [f"| **[{n}]({repo(r)})** | {d} | [{badge(r)}]({repo(r)}/releases/latest) |" for r, n, d in rows])
+def tile(link, img, alt, width):
+    return f'<a href="{link}"><img src="{RAW}/img/{img}.webp" width="{width}%" align="top" alt="{e(alt)}"></a>'
 
 
 def readme():
-    by = lambda cat: [(r, n, en) for _, r, n, k, en, _ in c.APPS if k == cat]
-    parts = [
-        f'<p align="center"><a href="{c.SITE}"><img src="https://raw.githubusercontent.com/MrAurevo/.github/main/profile/banner.jpg" width="100%" alt="Mr-Aurevo. Free apps for Windows and Linux. Made with AI, tested by a human."></a></p>',
-        f'<p align="center"><b><a href="{c.SITE}">Website</a></b> · <a href="{c.YOUTUBE}">YouTube</a> · <a href="{c.TIKTOK}">TikTok</a> · <a href="{c.DISCORD}">Discord</a> · <a href="{c.LINUX}">Linux apps</a></p>',
-        "Free desktop apps that run on your own PC. No account, no telemetry, and the source code is open.",
-        "## Windows apps",
-        table([(c.FEATURED[1], c.FEATURED[2], "Processor, graphics card, memory, fans, storage and network, live.")]
-              + [(r, f"PC Command {en}", d) for _, r, en, _, d, _ in c.HUBS]),
+    """The organisation page: a few chosen apps, then two doors to the full lists."""
+    tiles = [
+        tile(repo("AI-Interact"), "ai-interact", "AI-Interact: see what your AI assistants do, check it, undo it, and make them work together", 100),
+        tile(repo("Dashboard"), "dashboard", "Dashboard: your PC at a glance, live", 50),
+        tile(c.SITE + "/#apps", "suite", "PC Command: four toolboxes to look after Windows", 50),
+        tile(repo("PixClean"), "pixclean", "PixClean: photos that tell nothing", 33.33),
+        tile(repo("LocalCrypt"), "localcrypt", "LocalCrypt: files nobody else opens", 33.33),
+        tile(repo("SoftTunes"), "softtunes", "SoftTunes: Windows, ready to play", 33.33),
+        tile(c.SITE, "windows", "All the Windows apps", 50),
+        tile(c.LINUX, "linux", "All the Linux apps", 50),
+        tile(c.SITE, "website", "Website", 25),
+        tile(c.YOUTUBE, "youtube", "YouTube", 25),
+        tile(c.TIKTOK, "tiktok", "TikTok", 25),
+        tile(c.DISCORD, "discord", "Discord", 25),
     ]
-    for k, en, _ in c.CATEGORIES:
-        parts += [f"### {en}", table(by(k))]
-    parts += [
-        "The installers are not signed, so Windows SmartScreen may show a warning. Most releases include a `SHA256SUMS.txt` file to check your download.",
-        "## For people who work with AI",
-        "\n".join(f"- **[{n}]({repo(r)})**: {en}" for r, n, en in [(c.AI_MAIN[1], c.AI_MAIN[2], c.AI_MAIN[3])] + [(r, n, en) for r, n, en, _ in c.AI_TOOLS]),
-        "## Small projects",
-        "\n".join(f"- **[{n}]({repo(r)})**: {en}" for r, n, en, _ in c.SMALL),
-        "## How they are made",
-        "AI writes the code. A human brings the ideas, tries every app on a real PC and decides when it is ready.",
-        "Found a bug or have an idea? Open an issue in the repository of the app. Please report security problems from its **Security** tab.",
-        "## Support",
-        f"The apps are free and stay free. If one of them helps you, you can [send a crypto donation]({c.SITE}/#support). It is optional and unlocks nothing.",
-    ]
-    return "\n\n".join(parts) + "\n"
+    chat = " ".join(f"{who}: {text}" for who, text in CHAT)
+    # The tiles touch each other: no space or line break between them.
+    return "\n\n".join([
+        f'<p align="center"><a href="{c.SITE}"><img src="{RAW}/banner.jpg" width="100%" alt="Mr-Aurevo. Free apps for Windows and Linux. Made with AI, tested by a human."></a></p>',
+        f'<p><img src="{RAW}/img/chat.svg" width="100%" alt="{e(chat)}"></p>',
+        f'<p>{"".join(tiles)}</p>',
+        f'<p align="center">Free, no account, no telemetry, open source. <a href="{c.SITE}/#support">Support the work</a></p>',
+    ]) + "\n"
 
 
 if __name__ == "__main__":
