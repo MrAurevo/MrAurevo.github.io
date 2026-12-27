@@ -2,7 +2,7 @@
 
 # Repositories already transferred to the MrAurevo organisation. The others are linked at their
 # old address, which GitHub redirects after the transfer: links work before, during and after.
-MOVED = ["overwrapped", "UnitConvert", "PixClean", "Canary"]
+MOVED = ["overwrapped", "UnitConvert", "PixClean", "Canary", "QrTools"]
 
 
 def owner(repo):
