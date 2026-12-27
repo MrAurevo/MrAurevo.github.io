@@ -135,6 +135,7 @@ code{font:15px/1.4 Consolas,monospace;overflow-wrap:anywhere}
 .contact input:not([type=hidden],.trap),.contact textarea{display:block;width:100%;min-height:48px;margin-top:6px;padding:11px 14px;border:1px solid #8a6872;border-radius:6px;background:#0b0809;color:var(--ink);font:inherit;font-weight:400}
 .contact textarea{resize:vertical}
 .contact .fine{max-width:70ch;color:var(--soft);font-size:15px}
+.contact summary{display:block;min-height:0;padding:0;border-radius:0;box-shadow:none;color:inherit;font:inherit;cursor:pointer;list-style:none}.contact summary::-webkit-details-marker{display:none}.contact summary u{text-underline-offset:3px}.contact details p{margin:8px 0 0}
 .contact .btn:disabled{opacity:.6;cursor:default}
 .trap{display:none}
 .state.bad{color:#ff9d92}

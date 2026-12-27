@@ -85,7 +85,7 @@ def contact():
     <label>{t("Name (optional)", "Nom (facultatif)")}<input name="name" autocomplete="name" maxlength="100"></label>
     <label>{t("Your email, for the answer", "Ton e-mail, pour la réponse")}<input type="email" name="email" autocomplete="email" maxlength="200" required></label>
     <label class="wide">{t("Message", "Message")}<textarea name="message" rows="6" maxlength="5000" required></textarea></label>
-    <p class="wide fine">{t(f"Your email is only used to answer you. The message goes through Web3Forms (India, servers in the United States), which keeps it for {ken}, possibly with technical data such as your IP address. Write to me to have it deleted.", f"Ton e-mail sert seulement à te répondre. Le message passe par Web3Forms (Inde, serveurs aux États-Unis), qui le garde {kfr}, parfois avec des données techniques comme ton adresse IP. Écris-moi pour le faire supprimer.")}</p>
+    <details class="wide fine"><summary>{t("Your email is only used to answer you.", "Ton e-mail sert seulement à te répondre.")} <u>{t("Where does the message go?", "Où va le message ?")}</u></summary>{t(f"It goes through Web3Forms (India, servers in the United States), which keeps it for {ken}, possibly with technical data such as your IP address. Write to me to have it deleted.", f"Il passe par Web3Forms (Inde, serveurs aux États-Unis), qui le garde {kfr}, parfois avec des données techniques comme ton adresse IP. Écris-moi pour le faire supprimer.", "p")}</details>
     <p class="wide acts"><button class="btn">{t("Send", "Envoyer")}</button><span class="state" role="status"></span></p>
   </form>
 </section>'''
