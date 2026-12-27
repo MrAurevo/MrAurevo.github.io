@@ -191,72 +191,92 @@ SMALL = [
      "Un faux serveur Ubuntu sur ton PC Linux, pour répéter avant d'en louer un vrai."),
 ]
 
-# The tree on the organisation page (English only). Each folder: name, then its lines:
+# The trees on the organisation page (English only). Each section: anchor, title, folders. Each folder: name, then its lines:
 # icon, repository, name shown, badge ("release", or a word such as "source"), short description.
 TREE = [
-    ("pc-command", [
-        ("💻", "Hub-Systeme", "System", "release", "cleanup · disk map · memory · processes · uninstall"),
-        ("📡", "Hub-Reseau", "Network", "release", "firewall · DNS · live connections · Wi-Fi"),
-        ("🔒", "Hub-Securite", "Security", "release", "permissions · certificates · Git · Windows audit"),
-        ("🧰", "Hub-Utilitaires", "Utilities", "release", "text · passwords · PDF · archives · images"),
+    ("windows", "Windows", [
+        ("pc-command", [
+            ("💻", "Hub-Systeme", "System", "release", "cleanup · disk map · memory · processes · uninstall"),
+            ("📡", "Hub-Reseau", "Network", "release", "firewall · DNS · live connections · Wi-Fi"),
+            ("🔒", "Hub-Securite", "Security", "release", "permissions · certificates · Git · Windows audit"),
+            ("🧰", "Hub-Utilitaires", "Utilities", "release", "text · passwords · PDF · archives · images"),
+        ]),
+        ("everyday", [
+            ("📊", "Dashboard", "Dashboard", "release", "CPU · GPU · RAM · fans · storage · network, live"),
+            ("📱", "QrTools", "QrTools", "release", "QR codes, one by one or in batches"),
+            ("📐", "UnitConvert", "UnitConvert", "release", "units and currencies, also offline"),
+            ("⏰", "TimeTools", "TimeTools", "release", "timestamps · stopwatch · timers · Pomodoro"),
+            ("⚓", "LocalDock", "LocalDock", "release", "your development servers and open local ports"),
+            ("🧾", "install-receipt", "Install Receipt", "release", "a receipt of what every install really added"),
+        ]),
+        ("privacy", [
+            ("📷", "PixClean", "PixClean", "release", "removes the location and camera data in photos"),
+            ("🔐", "LocalCrypt", "LocalCrypt", "release", "encrypts text and files (AES-256-GCM)"),
+            ("🐤", "Canary", "Canary", "release", "bait files that catch ransomware early"),
+        ]),
+        ("news", [
+            ("📰", "PluriView-Releases", "PluriView", "release", "Belgium · France · Luxembourg · EU · world"),
+            ("🎮", "GamingView-Releases", "GamingView", "release", "games · AI · computing · hardware"),
+            ("🪙", "CryptoView-Releases", "CryptoView", "release", "crypto news and prices"),
+        ]),
+        ("games-and-fun", [
+            ("📋", "GameChangelog", "GameChangelog", "release", "patch notes for your Steam games (unofficial)"),
+            ("⚡", "SoftTunes", "SoftTunes", "release", "gets Windows ready to play, measures FPS"),
+            ("🫧", "VoidBlob", "VoidBlob", "release", "a desktop blob that reacts to your PC"),
+            ("🌃", "pidtown", "Pidtown", "release", "your PC as a 3D city"),
+            ("🎁", "overwrapped", "Overwrapped", "online", "a message to unwrap by hand, in the browser"),
+        ]),
     ]),
-    ("everyday", [
-        ("📊", "Dashboard", "Dashboard", "release", "CPU · GPU · RAM · fans · storage · network, live"),
-        ("📱", "QrTools", "QrTools", "release", "QR codes, one by one or in batches"),
-        ("📐", "UnitConvert", "UnitConvert", "release", "units and currencies, also offline"),
-        ("⏰", "TimeTools", "TimeTools", "release", "timestamps · stopwatch · timers · Pomodoro"),
-        ("⚓", "LocalDock", "LocalDock", "release", "your development servers and open local ports"),
-        ("🧾", "install-receipt", "Install Receipt", "release", "a receipt of what every install really added"),
+    ("linux", "Linux", [
+        ("hubs", [
+            ("💻", "Hub-Systeme-Linux", "System Hub", "release", "health · processes · packages · disks · logs"),
+            ("📡", "Hub-Reseau-Linux", "Network Hub", "release", "interfaces · traffic · local scan · VPN"),
+            ("🔒", "Hub-Securite-Linux", "Security Hub", "release", "audit · hardening · certificates · permissions"),
+            ("🧰", "Hub-Utilitaires-Linux", "Utilities Hub", "release", "search · hashes · PDF · images · disk map"),
+            ("🔧", "Hub-Dev-Linux", "Dev Hub", "release", "development servers · ports · JSON · .env"),
+            ("🎛️", "Linux-Command", "Linux Command", "release", "every Linux app on one screen (optional)"),
+        ]),
+        ("everyday", [
+            ("📊", "Dashboard-Linux", "Dashboard", "release", "CPU · GPU · RAM · disks · network, live"),
+            ("📦", "Forge-Linux", "Forge", "release", "extract · split · SHA-256"),
+            ("🔁", "Relay-Linux", "Relay", "release", "rsync profiles with a dry run"),
+        ]),
+        ("news", [
+            ("📰", "PluriView-Linux", "PluriView", "release", "Belgium · France · Luxembourg · EU · world"),
+            ("🎮", "GamingView-Linux", "GamingView", "release", "games · AI · computing · hardware"),
+            ("🪙", "CryptoView-Linux", "CryptoView", "release", "crypto news and prices"),
+        ]),
+        ("steam-and-proton", [
+            ("💽", "Diskloom-Linux", "Diskloom", "release", "disk use per Steam game and Proton prefix"),
+            ("📜", "Patchroll-Linux", "Patchroll", "release", "patch notes for your Steam library"),
+            ("🎚️", "Primer-Linux", "Primer", "release", "Proton launch options per game"),
+            ("🌡️", "Runspill-Linux", "Runspill", "release", "Steam and Proton logs · temperatures · ping"),
+            ("🧹", "Slagbin-Linux", "Slagbin", "release", "shader caches and orphan Proton prefixes"),
+            ("💾", "Vault-Linux", "Vault", "release", "game save backups with snapshots"),
+        ]),
     ]),
-    ("privacy", [
-        ("📷", "PixClean", "PixClean", "release", "removes the location and camera data in photos"),
-        ("🔐", "LocalCrypt", "LocalCrypt", "release", "encrypts text and files (AES-256-GCM)"),
-        ("🐤", "Canary", "Canary", "release", "bait files that catch ransomware early"),
+    ("ai", "AI", [
+        ("app", [
+            ("🤖", "AI-Interact", "AI-Interact", "source", "see, check and undo what your AI assistants do"),
+        ]),
+        ("plugin", [
+            ("🧰", "agent-aftercare", "agent-aftercare", "source", "six skills for after the work"),
+        ]),
+        ("skills", [
+            ("📋", "agent-did-what", "agent-did-what", "source", "what your AI agent did to your PC"),
+            ("🤐", "stop-asking-me", "stop-asking-me", "source", "turns your usual answers into rules"),
+            ("🔎", "pc-blame", "pc-blame", "source", "what changed just before your PC broke"),
+            ("💾", "if-my-pc-dies", "if-my-pc-dies", "source", "what you would lose if your PC died tonight"),
+        ]),
+        ("guide", [
+            ("🎤", "describe-a-voice", "describe-a-voice", "guide", "describe a voice, get it, use it offline"),
+        ]),
     ]),
-    ("news", [
-        ("📰", "PluriView-Releases", "PluriView", "release", "Belgium · France · Luxembourg · EU · world"),
-        ("🎮", "GamingView-Releases", "GamingView", "release", "games · AI · computing · hardware"),
-        ("🪙", "CryptoView-Releases", "CryptoView", "release", "crypto news and prices"),
-    ]),
-    ("games-and-fun", [
-        ("📋", "GameChangelog", "GameChangelog", "release", "patch notes for your Steam games (unofficial)"),
-        ("⚡", "SoftTunes", "SoftTunes", "release", "gets Windows ready to play, measures FPS"),
-        ("🫧", "VoidBlob", "VoidBlob", "release", "a desktop blob that reacts to your PC"),
-        ("🌃", "pidtown", "Pidtown", "release", "your PC as a 3D city"),
-        ("🎁", "overwrapped", "Overwrapped", "online", "a message to unwrap by hand, in the browser"),
-    ]),
-    ("ai", [
-        ("🤖", "AI-Interact", "AI-Interact", "source", "see, check and undo what your AI assistants do"),
-        ("🧰", "agent-aftercare", "agent-aftercare", "source", "six skills for after the work"),
-        ("🔎", "pc-blame", "pc-blame", "source", "what changed just before your PC broke"),
-        ("📋", "agent-did-what", "agent-did-what", "source", "what your AI agent did to your PC"),
-        ("🤐", "stop-asking-me", "stop-asking-me", "source", "turns your usual answers into rules"),
-        ("💾", "if-my-pc-dies", "if-my-pc-dies", "source", "what you would lose if your PC died tonight"),
-        ("🎤", "describe-a-voice", "describe-a-voice", "guide", "describe a voice, get it, use it offline"),
-    ]),
-    ("linux", [
-        ("💻", "Hub-Systeme-Linux", "System Hub", "release", "health · processes · packages · disks · logs"),
-        ("📡", "Hub-Reseau-Linux", "Network Hub", "release", "interfaces · traffic · local scan · VPN"),
-        ("🔒", "Hub-Securite-Linux", "Security Hub", "release", "audit · hardening · certificates · permissions"),
-        ("🧰", "Hub-Utilitaires-Linux", "Utilities Hub", "release", "search · hashes · PDF · images · disk map"),
-        ("🔧", "Hub-Dev-Linux", "Dev Hub", "release", "development servers · ports · JSON · .env"),
-        ("🎛️", "Linux-Command", "Linux Command", "release", "every Linux app on one screen (optional)"),
-        ("📊", "Dashboard-Linux", "Dashboard", "release", "CPU · GPU · RAM · disks · network, live"),
-        ("📦", "Forge-Linux", "Forge", "release", "extract · split · SHA-256"),
-        ("🔁", "Relay-Linux", "Relay", "release", "rsync profiles with a dry run"),
-        ("💽", "Diskloom-Linux", "Diskloom", "release", "disk use per Steam game and Proton prefix"),
-        ("📜", "Patchroll-Linux", "Patchroll", "release", "patch notes for your Steam library"),
-        ("🎚️", "Primer-Linux", "Primer", "release", "Proton launch options per game"),
-        ("🌡️", "Runspill-Linux", "Runspill", "release", "Steam and Proton logs · temperatures · ping"),
-        ("🧹", "Slagbin-Linux", "Slagbin", "release", "shader caches and orphan Proton prefixes"),
-        ("💾", "Vault-Linux", "Vault", "release", "game save backups with snapshots"),
-        ("📰", "PluriView-Linux", "PluriView", "release", "Belgium · France · Luxembourg · EU · world"),
-        ("🎮", "GamingView-Linux", "GamingView", "release", "games · AI · computing · hardware"),
-        ("🪙", "CryptoView-Linux", "CryptoView", "release", "crypto news and prices"),
-    ]),
-    ("self-hosted", [
-        ("👮", "Mr-X-Sentinel", "Mr-X-Sentinel", "release", "a Discord protection bot with a web dashboard"),
-        ("🖥️", "FakeVPS", "FakeVPS", "release", "a fake Ubuntu server on your Linux PC, to rehearse"),
+    ("self-hosted", "Self-hosted", [
+        ("servers", [
+            ("👮", "Mr-X-Sentinel", "Mr-X-Sentinel", "release", "a Discord protection bot with a web dashboard"),
+            ("🖥️", "FakeVPS", "FakeVPS", "release", "a fake Ubuntu server on your Linux PC, to rehearse"),
+        ]),
     ]),
 ]
 

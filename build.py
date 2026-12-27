@@ -98,11 +98,11 @@ def badge(name, kind):
     return f'<a href="{c.SITE}/{name}/">{img}</a>' if kind == "online" else img
 
 
-def tree():
-    """Every project of the organisation, drawn as folders."""
-    out = ["<b>Human:</b> Show me everything.", "<b>AI:</b> Here you go. I sorted it. You are welcome.", "", "<b>MrAurevo/</b>"]
-    for i, (folder, rows) in enumerate(c.TREE):
-        last = i == len(c.TREE) - 1
+def tree(root, folders):
+    """One section of the organisation page, drawn as folders."""
+    out = [f"<b>{root}/</b>"]
+    for i, (folder, rows) in enumerate(folders):
+        last = i == len(folders) - 1
         out.append(f"{'└' if last else '├'}── <b>{folder}/</b>")
         for j, (icon, r, name, kind, text) in enumerate(rows):
             branch = "└" if j == len(rows) - 1 else "├"
@@ -110,11 +110,20 @@ def tree():
     return "<pre>" + "\n".join(out) + "</pre>"
 
 
+def trees():
+    """Every project of the organisation: Windows, Linux, AI and self-hosted, each in its own section."""
+    jump = " · ".join(f'<a href="{c.GITHUB}#user-content-{key}">{title}</a>' for key, title, _ in c.TREE)
+    parts = ["<pre><b>Human:</b> Show me everything.\n<b>AI:</b> Here you go. I sorted it. You are welcome.</pre>", f"<p><b>{jump}</b></p>"]
+    for key, title, folders in c.TREE:
+        parts += [f'<h3 id="{key}">{title}</h3>', tree(key, folders)]
+    return "\n\n".join(parts)
+
+
 QUESTIONS = [
     ("How do I install an app?", "Open its page, go to <b>Releases</b>, and download the installer (on Linux, copy the commands). The number next to each name is the latest version."),
     ("Windows shows a warning. Is that normal?", "Yes. The installers are not signed, because a certificate is paid every year. SmartScreen may show a warning the first time. The source code is there if you want to check."),
     ("Who writes the code?", "AI does. A human has the ideas, tests every app and decides when it ships."),
-    ("And Linux?", "The Linux apps are in the <b>linux</b> folder above. They are Flatpaks: each release page has the commands to copy and paste."),
+    ("And Linux?", "The Linux apps are in the <b>Linux</b> section above. They are Flatpaks: each release page has the commands to copy and paste."),
     ("I found a bug.", "Open an issue on the page of the app. French and English are both fine."),
 ]
 
@@ -141,7 +150,7 @@ def readme():
         f'<p align="center"><a href="{c.SITE}"><img src="{RAW}/banner.webp" width="100%" alt="Mr-Aurevo. Free apps for Windows and Linux. Made with AI, tested by a human."></a></p>',
         f'<p><img src="{RAW}/img/chat.svg" width="100%" alt="{e(chat)}"></p>',
         f'<p>{"".join(tiles)}</p>',
-        '<h2 id="apps">All the apps</h2>', tree(),
+        '<h2 id="apps">All the apps</h2>', trees(),
         "<h2>Good to know</h2>",
         "\n".join(f"<details><summary><b>{q}</b></summary><p>{r}</p></details>" for q, r in QUESTIONS),
         f'<p align="center">Free, no account, no telemetry, open source. <a href="{c.SITE}/#support">Support the work</a></p>',
