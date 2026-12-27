@@ -1,6 +1,7 @@
 """Writes index.html, and the organisation page in ../MrAurevo-profile if that folder exists."""
 from html import escape as e
 from pathlib import Path
+import hashlib
 import catalogue as c
 
 HERE = Path(__file__).parent
@@ -199,8 +200,16 @@ def readme():
     ]) + "\n"
 
 
+def stamp(html):
+    """Put a short fingerprint after each style and script, so browsers never mix a new page with old files."""
+    for name in ("style.css", "hero.js", "site.js"):
+        data = (HERE / name).read_bytes().replace(b"\r\n", b"\n")
+        html = html.replace(f'"{name}"', f'"{name}?v={hashlib.sha256(data).hexdigest()[:8]}"')
+    return html
+
+
 if __name__ == "__main__":
-    (HERE / "index.html").write_text(page(), encoding="utf-8", newline="\n")
+    (HERE / "index.html").write_text(stamp(page()), encoding="utf-8", newline="\n")
     org = HERE.parent / "MrAurevo-profile" / "profile"
     if org.is_dir():
         (org / "README.md").write_text(readme(), encoding="utf-8", newline="\n")
