@@ -9,6 +9,7 @@ Static page on GitHub Pages. No framework, no tracking.
 | `catalogue.py` | The apps, their descriptions, links and donation addresses. **Edit this one.** |
 | `template.html`, `style.css`, `site.js` | Text, look and behaviour of the page |
 | `build.py` | Writes `index.html`, and the organisation page if `../MrAurevo-profile` exists |
+| `icons.py` | Refreshes `img/icons` from the official app icons |
 | `museum/` | The 3D museum, with its own list in `museum/index.html` |
 | `img/` | Pictures, icons and screenshots, shared by both |
 
