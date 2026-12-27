@@ -105,7 +105,7 @@ APPS = [
 ]
 
 LINUX_APPS = [
-    # Its releases stay on the Mr-Aurevo-X profile. The picture is marked "SPECIMEN" on purpose.
+    # Its releases stay on the Mr-Aurevo-X profile.
     ("crypto-tracker", "linux-flatpak-releases", "Crypto Tracker",
      "Follows your crypto portfolio: transactions, gains and losses, allocation, charts and price alerts.",
      "Suit ton portefeuille crypto : transactions, gains et pertes, répartition, graphiques et alertes de prix."),
@@ -137,6 +137,8 @@ LINUX_APPS = [
 
 # Small print under an app's description.
 NOTES = {
+    "crypto-tracker": ("The picture is shown as an example.",
+                       "La photo est à titre d'exemple."),
     "gamechangelog": ("Unofficial app, not affiliated with Valve, Steam, SteamDB or any game publisher.",
                       "Application non officielle, sans aucun lien avec Valve, Steam, SteamDB ni les éditeurs de jeux."),
 }
