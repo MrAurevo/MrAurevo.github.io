@@ -54,6 +54,36 @@ def line(x):
     return f'<li><a href="{repo(r)}"><b>{n}</b>{t(en, fr)}</a></li>'
 
 
+def contact():
+    """The contact form, or nothing while there is no key."""
+    if not c.FORM_KEY:
+        return ""
+    ken, kfr = c.FORM_KEEP
+    return f'''
+
+<section class="band" id="contact">
+  <h2>Contact</h2>
+  <p class="sub">{t("A question, a bug, an idea for an app? Write to me in English or in French.", "Une question, un bug, une idée d'app ? Écris-moi en français ou en anglais.")}</p>
+  <form class="contact" action="https://api.web3forms.com/submit" method="post">
+    <input type="hidden" name="access_key" value="{e(c.FORM_KEY)}">
+    <input type="hidden" name="subject" value="Message from mraurevo.com">
+    <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label>{t("Name (optional)", "Nom (facultatif)")}<input name="name" autocomplete="name" maxlength="100"></label>
+    <label>{t("Your email, for the answer", "Ton e-mail, pour la réponse")}<input type="email" name="email" autocomplete="email" maxlength="200" required></label>
+    <label class="wide">{t("Message", "Message")}<textarea name="message" rows="6" maxlength="5000" required></textarea></label>
+    <p class="wide fine">{t(f"Your email is only used to answer you. The message goes through Web3Forms (India, servers in the United States), which keeps it for up to {ken}, possibly with technical data such as your IP address. Write to me to have it deleted.", f"Ton e-mail sert seulement à te répondre. Le message passe par Web3Forms (Inde, serveurs aux États-Unis), qui le garde jusqu'à {kfr}, parfois avec des données techniques comme ton adresse IP. Écris-moi pour le faire supprimer.")}</p>
+    <p class="wide acts"><button class="btn">{t("Send", "Envoyer")}</button><span class="state" role="status"></span></p>
+  </form>
+</section>'''
+
+
+def visits():
+    if not c.COUNTER:
+        return ""
+    total = f'<span class="visits" data-visits="https://{c.COUNTER}.goatcounter.com/counter/TOTAL.json" hidden><b></b> {t("visits.", "visites.")}</span>' if c.COUNTER_VISIBLE else ""
+    return f'<span class="fine">{t("Visits are counted by GoatCounter, without cookies.", "Les visites sont comptées par GoatCounter, sans cookies.")}{total}</span>'
+
+
 def page():
     fk, fr_, fn, fen, ffr = c.FEATURED
     ak, ar, an, aen, afr = c.AI_MAIN
@@ -65,6 +95,9 @@ def page():
         "FILTERS": "".join(f'<button data-filter="{k}" aria-pressed="false">{t(en, fr)}</button>' for k, en, fr in c.CATEGORIES),
         "AI_CLIP": clip(ak, an), "AI_TEXT": t(aen, afr, "p"), "AI_REPO": repo(ar),
         "AI_TOOLS": "\n".join(map(line, c.AI_TOOLS)), "SMALL": "\n".join(map(line, c.SMALL)),
+        "CONTACT": contact(), "CONTACT_NAV": '\n    <a href="#contact">Contact</a>' if c.FORM_KEY else "",
+        "VISITS": visits(),
+        "COUNT_SCRIPT": f'\n<script data-goatcounter="https://{c.COUNTER}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>' if c.COUNTER else "",
         "WALLETS": "\n".join(f'<li><b>{a}</b><span>{n}</span><code>{w}</code><button data-copy="{w}" aria-label="Copy the {a} address on {n}">{t("Copy", "Copier")}</button></li>' for a, n, w in c.WALLETS),
         **{k: getattr(c, k) for k in ("LINUX", "DISCORD", "YOUTUBE", "TIKTOK", "GITHUB", "SITE")},
     }

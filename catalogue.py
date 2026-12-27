@@ -288,6 +288,16 @@ TIKTOK = "https://www.tiktok.com/@mraurevo"
 GITHUB = "https://github.com/MrAurevo"
 SITE = "https://mraurevo.com"
 
+# Contact form (web3forms.com). Empty: the page has no form. The key is public by design: it can only send to its owner.
+FORM_KEY = ""
+# How long Web3Forms keeps a message: must match the setting of the form over there (three years unless changed).
+FORM_KEEP = ("three years", "trois ans")
+
+# Visit counter (goatcounter.com, no cookies): the code in https://CODE.goatcounter.com. Empty: nothing is counted.
+COUNTER = ""
+# Shows the total at the bottom of the page. Also needs "Allow adding visitor counts on your website" in GoatCounter.
+COUNTER_VISIBLE = False
+
 # Same addresses as on the Mr-Aurevo-X profile. Never retype one: copy it.
 WALLETS = [
     ("BTC", "Bitcoin", "bc1ql2wj4spehf2zu40329lspr9a3thzuy9gyy4xm7"),
