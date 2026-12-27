@@ -172,8 +172,8 @@ git push
       rain(dt); lightning(now);
     }
     size();
-    const face = document.querySelector(".face");
-    face.classList.add("run");
+    const faces = document.querySelectorAll(".life");
+    for (const face of faces) face.classList.add("run");
     const resized = new ResizeObserver(size), seen = new IntersectionObserver(([e]) => {
       cancelAnimationFrame(frame);
       code.classList.toggle("run", e.isIntersecting);
@@ -195,7 +195,7 @@ git push
 
     return () => {
       clearTimeout(wait); cancelAnimationFrame(frame);
-      resized.disconnect(); seen.disconnect(); canvas.remove(); code.classList.remove("run"); face.classList.remove("run");
+      resized.disconnect(); seen.disconnect(); canvas.remove(); code.classList.remove("run"); for (const face of faces) face.classList.remove("run");
       name.classList.remove("glitch");
       if (endTyping) endTyping();
     };

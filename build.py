@@ -82,11 +82,11 @@ def tile(link, img, alt, width):
 
 
 def badge(name, kind):
-    style = "?style=flat-square&label=&color=c62828"
+    style = "?style=flat-square&label=&color=f0b45a"
     if kind == "release":
         src = f"https://img.shields.io/github/v/release/{c.owner(name)}/{name}{style}"
     else:
-        src = f"https://img.shields.io/badge/{kind}-555555?style=flat-square"
+        src = f"https://img.shields.io/badge/{kind}-3b2530?style=flat-square"
     img = f'<img src="{e(src)}" alt="{kind}" align="top">'
     return f'<a href="{c.SITE}/{name}/">{img}</a>' if kind == "online" else img
 
@@ -131,7 +131,7 @@ def readme():
     chat = " ".join(f"{who}: {text}" for who, text in CHAT)
     # The tiles touch each other: no space or line break between them.
     return "\n\n".join([
-        f'<p align="center"><a href="{c.SITE}"><img src="{RAW}/banner.jpg" width="100%" alt="Mr-Aurevo. Free apps for Windows and Linux. Made with AI, tested by a human."></a></p>',
+        f'<p align="center"><a href="{c.SITE}"><img src="{RAW}/banner.webp" width="100%" alt="Mr-Aurevo. Free apps for Windows and Linux. Made with AI, tested by a human."></a></p>',
         f'<p><img src="{RAW}/img/chat.svg" width="100%" alt="{e(chat)}"></p>',
         f'<p>{"".join(tiles)}</p>',
         '<h2 id="apps">All the apps</h2>', tree(),
