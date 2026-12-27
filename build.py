@@ -129,7 +129,7 @@ CHAT = [
 
 def stamp(html):
     """Put a short fingerprint after each style and script, so browsers never mix a new page with old files."""
-    for name in ("style.css", "hero.js", "site.js"):
+    for name in ("style.css", "hero.js", "site.js", "duo-draw.js", "duo-scene.js", "duo.js"):
         data = (HERE / name).read_bytes().replace(b"\r\n", b"\n")
         html = html.replace(f'"{name}"', f'"{name}?v={hashlib.sha256(data).hexdigest()[:8]}"')
     return html
