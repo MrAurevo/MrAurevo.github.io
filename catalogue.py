@@ -250,6 +250,7 @@ TREE = [
         ]),
         ("everyday", [
             ("📊", "Dashboard-Linux", "Dashboard", "release", "CPU · GPU · RAM · disks · network, live"),
+            ("📈", "linux-flatpak-releases", "Crypto Tracker", "release", "your crypto portfolio: gains · charts · alerts"),
             ("📦", "Forge-Linux", "Forge", "release", "extract · split · SHA-256"),
             ("🔁", "Relay-Linux", "Relay", "release", "rsync profiles with a dry run"),
         ]),
