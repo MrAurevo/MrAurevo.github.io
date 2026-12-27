@@ -277,7 +277,8 @@ MAIL = "contact@mraurevo.com"
 
 # Visit counter (goatcounter.com, no cookies): the code in https://CODE.goatcounter.com. Empty: nothing is counted.
 COUNTER = "mraurevo"
-# Shows the total at the bottom of the page. Also needs "Allow adding visitor counts on your website" in GoatCounter.
+# Shows the total at the bottom of the page, copied every 3 hours by .github/workflows/visits.yml.
+# Also needs "Allow adding visitor counts on your website" in GoatCounter.
 COUNTER_VISIBLE = True
 
 # Same addresses as on the Mr-Aurevo-X profile. Never retype one: copy it.
