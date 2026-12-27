@@ -2,7 +2,14 @@
 
 # Repositories already transferred to the MrAurevo organisation. The others are linked at their
 # old address, which GitHub redirects after the transfer: links work before, during and after.
-MOVED = ["overwrapped", "UnitConvert", "PixClean", "Canary", "QrTools"]
+MOVED = [
+    "overwrapped", "UnitConvert", "PixClean", "Canary", "QrTools", "TimeTools", "LocalDock",
+    "LocalCrypt", "GameChangelog", "SoftTunes", "VoidBlob", "Hub-Reseau", "Hub-Securite",
+    "Hub-Systeme", "Hub-Utilitaires", "Dashboard", "ViewKit", "PluriView-Releases",
+    "GamingView-Releases", "CryptoView-Releases", "AI-Interact", "install-receipt", "pidtown",
+    "Mr-X-Sentinel", "agent-aftercare", "agent-did-what", "stop-asking-me", "if-my-pc-dies",
+    "pc-blame", "describe-a-voice",
+]
 
 
 def owner(repo):
