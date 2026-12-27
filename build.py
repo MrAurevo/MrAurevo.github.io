@@ -90,7 +90,8 @@ def tile(link, img, alt, width):
 
 def badge(name, kind):
     # Our own pictures (profile/img/badge-*.svg): GitHub often failed to load the shields.io ones and showed them broken.
-    src = f"{RAW}/img/badge-{kind}.svg"
+    # The version numbers are refreshed every day by scripts/badges.py in the .github repository.
+    src = f"{RAW}/img/badges/{name}.svg" if kind == "release" else f"{RAW}/img/badge-{kind}.svg"
     img = f'<img src="{e(src)}" alt="{kind}" align="top">'
     links = {"release": f"{repo(name)}/releases/latest", "online": f"{c.SITE}/{name}/"}
     return f'<a href="{links[kind]}">{img}</a>' if kind in links else img
@@ -118,7 +119,7 @@ def trees():
 
 
 QUESTIONS = [
-    ("How do I install an app?", "Open its page, go to <b>Releases</b>, and download the installer (on Linux, copy the commands). The <b>release</b> button next to each name opens the latest version."),
+    ("How do I install an app?", "Open its page, go to <b>Releases</b>, and download the installer (on Linux, copy the commands). The number next to each name is the latest version, checked once a day: click it to go straight there."),
     ("Windows shows a warning. Is that normal?", "Yes. The installers are not signed, because a certificate is paid every year. SmartScreen may show a warning the first time, and an antivirus may flag an app by mistake. Download only from the releases here, compare the SHA-256 with the one published there, and do not run the file if it differs. Never turn off your antivirus for it. The source code is there if you want to check."),
     ("Is there a warranty?", "No. Everything is provided as is, without warranty of any kind, and you use it at your own risk. To the extent permitted by law, the author is not liable for any damage or loss of data. Only the repositories and releases of MrAurevo are official: the author is not responsible for copies, modified versions or downloads offered anywhere else."),
     ("Who writes the code?", "AI does. A human has the ideas, tests every app and decides when it ships."),
