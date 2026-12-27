@@ -68,7 +68,7 @@ article[hidden]{display:none}
 
 .ai,.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px)}
 .ai{margin-top:24px}.ai h3{margin-top:18px}
-.ai .shot img{aspect-ratio:16/9}
+.clip{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:6px;background:#000;box-shadow:0 0 0 1px var(--line)}
 .lines{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .lines li{border-bottom:1px solid var(--line)}
 .lines a{display:block;padding:15px 0;color:var(--soft);text-decoration:none}

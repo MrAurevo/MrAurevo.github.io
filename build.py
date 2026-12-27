@@ -24,6 +24,11 @@ def shot(key, name, eager=False):
             f'<img src="img/shots/{key}.webp" alt="{e(name)}" loading="{"eager" if eager else "lazy"}"></button>')
 
 
+def clip(key, name):
+    return (f'<video class="clip" src="video/{key}.mp4" poster="video/{key}.webp" width="1280" height="720" '
+            f'controls muted loop playsinline preload="none" aria-label="{e(name)}: silent demo video"></video>')
+
+
 def app(a):
     k, r, n, cat, en, fr = a
     icon = f'<img class="icon" src="img/icons/{k}.webp" alt="" width="40" height="40" loading="lazy">' if (HERE / f"img/icons/{k}.webp").exists() else ""
@@ -50,7 +55,7 @@ def page():
         "FEATURED_GET": get(fr_, fn, "btn"), "FEATURED_REPO": repo(fr_),
         "HUBS": "\n".join(map(hub, c.HUBS)), "APPS": "\n".join(map(app, c.APPS)),
         "FILTERS": "".join(f'<button data-filter="{k}" aria-pressed="false">{t(en, fr)}</button>' for k, en, fr in c.CATEGORIES),
-        "AI_SHOT": shot(ak, an), "AI_TEXT": t(aen, afr, "p"), "AI_REPO": repo(ar),
+        "AI_CLIP": clip(ak, an), "AI_TEXT": t(aen, afr, "p"), "AI_REPO": repo(ar),
         "AI_TOOLS": "\n".join(map(line, c.AI_TOOLS)), "SMALL": "\n".join(map(line, c.SMALL)),
         "WALLETS": "\n".join(f'<li><b>{a}</b><span>{n}</span><code>{w}</code><button data-copy="{w}" aria-label="Copy the {a} address on {n}">{t("Copy", "Copier")}</button></li>' for a, n, w in c.WALLETS),
         **{k: getattr(c, k) for k in ("LINUX", "DISCORD", "YOUTUBE", "TIKTOK", "GITHUB", "SITE")},
