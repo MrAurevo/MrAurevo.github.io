@@ -294,7 +294,7 @@ FORM_KEY = ""
 FORM_KEEP = ("three years", "trois ans")
 
 # Visit counter (goatcounter.com, no cookies): the code in https://CODE.goatcounter.com. Empty: nothing is counted.
-COUNTER = ""
+COUNTER = "mraurevo"
 # Shows the total at the bottom of the page. Also needs "Allow adding visitor counts on your website" in GoatCounter.
 COUNTER_VISIBLE = False
 
