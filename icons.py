@@ -6,7 +6,7 @@ HERE = Path(__file__).parent
 SOURCE = HERE.parent / "docs" / "app-icons"
 APPS = ["AI-Interact", "CryptoView", "Dashboard", "GameChangelog", "GamingView", "Hub-Reseau", "Hub-Securite",
         "Hub-Systeme", "Hub-Utilitaires", "LocalCrypt", "LocalDock", "PixClean", "PluriView", "QrTools",
-        "SoftTunes", "TimeTools", "UnitConvert"]
+        "SoftTunes", "TimeTools", "UnitConvert", "PC-Command"]
 
 for name in APPS:
     icon = Image.open(SOURCE / name / "256.png").convert("RGBA").resize((192, 192), Image.LANCZOS)

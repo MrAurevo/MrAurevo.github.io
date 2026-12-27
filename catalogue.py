@@ -12,7 +12,7 @@ MOVED = [
     "Forge-Linux", "Diskloom-Linux", "Patchroll-Linux", "Primer-Linux", "Relay-Linux", "Runspill-Linux",
     "Slagbin-Linux", "Vault-Linux", "Hub-Dev-Linux", "Hub-Reseau-Linux", "Hub-Securite-Linux",
     "Hub-Systeme-Linux", "Hub-Utilitaires-Linux", "Dashboard-Linux", "CryptoView-Linux",
-    "GamingView-Linux", "PluriView-Linux", "Linux-Command", "FakeVPS",
+    "GamingView-Linux", "PluriView-Linux", "Linux-Command", "FakeVPS", "PC-Command",
 ]
 
 
@@ -43,9 +43,9 @@ HUBS = [
     (None, None, "hub-dev-linux", "Hub-Dev-Linux", "Dev", "Dev",
      "Starts and stops your development servers, shows the open ports, and helps with JSON, .env and diffs.",
      "Lance et arrête tes serveurs de développement, montre les ports ouverts, et aide pour le JSON, les .env et les diffs."),
-    (None, None, "linux-command", "Linux-Command", "Linux Command", "Linux Command",
-     "An optional launcher: every Linux app on one screen, with its version.",
-     "Un lanceur facultatif : toutes les apps Linux sur un écran, avec leur version."),
+    ("pc-command", "PC-Command", "linux-command", "Linux-Command", "PC Command and Linux Command", "PC Command et Linux Command",
+     "An optional launcher: every app for your system on one screen, with its version, and one click to open it.",
+     "Un lanceur facultatif : toutes les apps de ton système sur un écran, avec leur version, et un clic pour les ouvrir."),
 ]
 
 NEWS = [
@@ -66,7 +66,7 @@ CROP = {
     "hub-reseau": (246, 136, 465, 1200), "hub-reseau-linux": (292, 66, 430, 1190),
     "hub-securite": (246, 136, 440, 1200), "hub-securite-linux": (290, 170, 480, 1190),
     "hub-utilitaires": (246, 136, 440, 1200), "hub-utilitaires-linux": (292, 366, 440, 1190),
-    "hub-dev-linux": (0, 34, 800, 1190), "linux-command": (0, 30, 880, 1200),
+    "hub-dev-linux": (0, 34, 800, 1190), "linux-command": (0, 30, 880, 1200), "pc-command": (0, 30, 880, 1200),
     "pluriview": (276, 210, 670, 1280), "gamingview": (276, 210, 670, 1280), "cryptoview": (276, 210, 670, 1280),
 }
 
