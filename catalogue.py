@@ -2,7 +2,7 @@
 
 # Repositories already transferred to the MrAurevo organisation. The others are linked at their
 # old address, which GitHub redirects after the transfer: links work before, during and after.
-MOVED = ["overwrapped", "UnitConvert", "PixClean"]
+MOVED = ["overwrapped", "UnitConvert", "PixClean", "Canary"]
 
 
 def owner(repo):
@@ -55,6 +55,9 @@ APPS = [
     ("localcrypt", "LocalCrypt", "LocalCrypt", "privacy",
      "Encrypts text and files with AES-256-GCM, and keeps your keys in an encrypted vault.",
      "Chiffre textes et fichiers en AES-256-GCM, et garde tes clés dans un coffre chiffré."),
+    ("canary", "Canary", "Canary", "privacy",
+     "Places bait files in your folders and warns you as soon as one changes, to catch ransomware early. Not an antivirus.",
+     "Place des fichiers pièges dans tes dossiers et t'alerte dès que l'un d'eux change, pour repérer tôt un rançongiciel. Ce n'est pas un antivirus."),
     ("pluriview", "PluriView-Releases", "PluriView", "news",
      "News from Belgium, France, Luxembourg, the EU and the world, grouped by story.",
      "L'actualité de Belgique, de France, du Luxembourg, de l'UE et du monde, regroupée par sujet."),
