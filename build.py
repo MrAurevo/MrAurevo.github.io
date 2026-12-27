@@ -1,4 +1,4 @@
-"""Writes index.html, and the organisation page in ../MrAurevo-profile if that folder exists."""
+"""Writes index.html."""
 from html import escape as e
 from pathlib import Path
 import hashlib
@@ -127,79 +127,6 @@ CHAT = [
 ]
 
 
-def tile(link, img, alt, width):
-    return f'<a href="{link}"><img src="{RAW}/img/{img}.webp" width="{width}%" align="top" alt="{e(alt)}"></a>'
-
-
-def badge(name, kind):
-    # Our own pictures (profile/img/badge-*.svg): GitHub often failed to load the shields.io ones and showed them broken.
-    # The version numbers are refreshed every day by scripts/badges.py in the .github repository.
-    src = f"{RAW}/img/badges/{name}.svg" if kind == "release" else f"{RAW}/img/badge-{kind}.svg"
-    img = f'<img src="{e(src)}" alt="{kind}" align="top">'
-    links = {"release": f"{repo(name)}/releases/latest", "online": f"{c.SITE}/{name}/"}
-    return f'<a href="{links[kind]}">{img}</a>' if kind in links else img
-
-
-def tree(root, folders):
-    """One section of the organisation page, drawn as folders."""
-    out = [f"<b>{root}/</b>"]
-    for i, (folder, rows) in enumerate(folders):
-        last = i == len(folders) - 1
-        out.append(f"{'└' if last else '├'}── <b>{folder}/</b>")
-        for j, (icon, r, name, kind, text) in enumerate(rows):
-            branch = "└" if j == len(rows) - 1 else "├"
-            out.append(f'{" " if last else "│"}   {branch}── {icon} <a href="{repo(r)}">{name}</a>{" " * (18 - len(name))}{badge(r, kind)}  <i>{e(text)}</i>')
-    return "<pre>" + "\n".join(out) + "</pre>"
-
-
-def trees():
-    """Every project of the organisation: AI, Windows, Linux and self-hosted, each in its own section."""
-    jump = " · ".join(f'<a href="{c.GITHUB}#user-content-{key}">{title}</a>' for key, title, _ in c.TREE)
-    parts = ["<pre><b>Human:</b> Show me everything.\n<b>AI:</b> Here you go. I sorted it. You are welcome.</pre>", f"<p><b>{jump}</b></p>"]
-    for key, title, folders in c.TREE:
-        parts += [f'<h3 id="{key}">{title}</h3>', tree(key, folders)]
-    return "\n\n".join(parts)
-
-
-QUESTIONS = [
-    ("How do I install an app?", "Open its page, go to <b>Releases</b>, and download the installer (on Linux, copy the commands). The number next to each name is the latest version, checked once a day: click it to go straight there."),
-    ("Windows shows a warning. Is that normal?", "Yes. The installers are not signed, because a certificate is paid every year. SmartScreen may show a warning the first time, and an antivirus may flag an app by mistake. Download only from the releases here, compare the SHA-256 with the one published there, and do not run the file if it differs. Never turn off your antivirus for it. The source code is there if you want to check."),
-    ("Is there a warranty?", "No. Everything is provided as is, without warranty of any kind, and you use it at your own risk. To the extent permitted by law, the author is not liable for any damage or loss of data. Only the repositories and releases of MrAurevo and Mr-Aurevo-X are official: the author is not responsible for copies, modified versions or downloads offered anywhere else."),
-    ("Who writes the code?", "AI does. A human has the ideas, tests every app and decides when it ships."),
-    ("And Linux?", "The Linux apps are in the <b>Linux</b> section above. They are Flatpaks: each release page has the commands to copy and paste."),
-    ("I found a bug.", "Open an issue on the page of the app. French and English are both fine."),
-]
-
-
-def readme():
-    """The organisation page: a few chosen apps, the full tree, then short answers."""
-    tiles = [
-        tile(repo("AI-Interact"), "ai-interact", "AI-Interact: see what your AI assistants do, check it, undo it, and make them work together", 100),
-        tile(repo("Dashboard"), "dashboard", "Dashboard: your PC at a glance, live", 50),
-        tile(c.SITE + "/#apps", "suite", "PC Command: four toolboxes to look after Windows", 50),
-        tile(repo("PixClean"), "pixclean", "PixClean: photos that tell nothing", 33.33),
-        tile(repo("LocalCrypt"), "localcrypt", "LocalCrypt: files nobody else opens", 33.33),
-        tile(repo("SoftTunes"), "softtunes", "SoftTunes: Windows, ready to play", 33.33),
-        tile(c.SITE, "windows", "All the Windows apps", 50),
-        tile(c.SITE + "/#linux", "linux", "All the Linux apps", 50),
-        tile(c.SITE, "website", "Website", 25),
-        tile(c.YOUTUBE, "youtube", "YouTube", 25),
-        tile(c.TIKTOK, "tiktok", "TikTok", 25),
-        tile(c.DISCORD, "discord", "Discord", 25),
-    ]
-    chat = " ".join(f"{who}: {text}" for who, text in CHAT)
-    # The tiles touch each other: no space or line break between them.
-    return "\n\n".join([
-        f'<p align="center"><a href="{c.SITE}"><img src="{RAW}/banner.webp" width="100%" alt="Mr-Aurevo. Free apps for Windows and Linux. Made with AI, tested by a human."></a></p>',
-        f'<p><img src="{RAW}/img/chat.svg" width="100%" alt="{e(chat)}"></p>',
-        f'<p>{"".join(tiles)}</p>',
-        '<h2 id="apps">All the apps</h2>', trees(),
-        "<h2>Good to know</h2>",
-        "\n".join(f"<details><summary><b>{q}</b></summary><p>{r}</p></details>" for q, r in QUESTIONS),
-        f'<p align="center">Free, no account, no telemetry, open source. <a href="{c.SITE}/#support">Support the work</a></p>',
-    ]) + "\n"
-
-
 def stamp(html):
     """Put a short fingerprint after each style and script, so browsers never mix a new page with old files."""
     for name in ("style.css", "hero.js", "site.js"):
@@ -210,7 +137,4 @@ def stamp(html):
 
 if __name__ == "__main__":
     (HERE / "index.html").write_text(stamp(page()), encoding="utf-8", newline="\n")
-    org = HERE.parent / "MrAurevo-profile" / "profile"
-    if org.is_dir():
-        (org / "README.md").write_text(readme(), encoding="utf-8", newline="\n")
     print("done")
