@@ -194,6 +194,23 @@ SMALL = [
 # The trees on the organisation page (English only). Each section: anchor, title, folders. Each folder: name, then its lines:
 # icon, repository, name shown, badge ("release", or a word such as "source"), short description.
 TREE = [
+    ("ai", "AI", [
+        ("app", [
+            ("🤖", "AI-Interact", "AI-Interact", "source", "see, check and undo what your AI assistants do"),
+        ]),
+        ("plugin", [
+            ("🧰", "agent-aftercare", "agent-aftercare", "source", "six skills for after the work"),
+        ]),
+        ("skills", [
+            ("📋", "agent-did-what", "agent-did-what", "source", "what your AI agent did to your PC"),
+            ("🤐", "stop-asking-me", "stop-asking-me", "source", "turns your usual answers into rules"),
+            ("🔎", "pc-blame", "pc-blame", "source", "what changed just before your PC broke"),
+            ("💾", "if-my-pc-dies", "if-my-pc-dies", "source", "what you would lose if your PC died tonight"),
+        ]),
+        ("guide", [
+            ("🎤", "describe-a-voice", "describe-a-voice", "guide", "describe a voice, get it, use it offline"),
+        ]),
+    ]),
     ("windows", "Windows", [
         ("pc-command", [
             ("💻", "Hub-Systeme", "System", "release", "cleanup · disk map · memory · processes · uninstall"),
@@ -253,23 +270,6 @@ TREE = [
             ("🌡️", "Runspill-Linux", "Runspill", "release", "Steam and Proton logs · temperatures · ping"),
             ("🧹", "Slagbin-Linux", "Slagbin", "release", "shader caches and orphan Proton prefixes"),
             ("💾", "Vault-Linux", "Vault", "release", "game save backups with snapshots"),
-        ]),
-    ]),
-    ("ai", "AI", [
-        ("app", [
-            ("🤖", "AI-Interact", "AI-Interact", "source", "see, check and undo what your AI assistants do"),
-        ]),
-        ("plugin", [
-            ("🧰", "agent-aftercare", "agent-aftercare", "source", "six skills for after the work"),
-        ]),
-        ("skills", [
-            ("📋", "agent-did-what", "agent-did-what", "source", "what your AI agent did to your PC"),
-            ("🤐", "stop-asking-me", "stop-asking-me", "source", "turns your usual answers into rules"),
-            ("🔎", "pc-blame", "pc-blame", "source", "what changed just before your PC broke"),
-            ("💾", "if-my-pc-dies", "if-my-pc-dies", "source", "what you would lose if your PC died tonight"),
-        ]),
-        ("guide", [
-            ("🎤", "describe-a-voice", "describe-a-voice", "guide", "describe a voice, get it, use it offline"),
         ]),
     ]),
     ("self-hosted", "Self-hosted", [

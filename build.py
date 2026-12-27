@@ -89,13 +89,11 @@ def tile(link, img, alt, width):
 
 
 def badge(name, kind):
-    style = "?style=flat-square&label=&color=f0b45a"
-    if kind == "release":
-        src = f"https://img.shields.io/github/v/release/{c.owner(name)}/{name}{style}"
-    else:
-        src = f"https://img.shields.io/badge/{kind}-3b2530?style=flat-square"
+    # Our own pictures (profile/img/badge-*.svg): GitHub often failed to load the shields.io ones and showed them broken.
+    src = f"{RAW}/img/badge-{kind}.svg"
     img = f'<img src="{e(src)}" alt="{kind}" align="top">'
-    return f'<a href="{c.SITE}/{name}/">{img}</a>' if kind == "online" else img
+    links = {"release": f"{repo(name)}/releases/latest", "online": f"{c.SITE}/{name}/"}
+    return f'<a href="{links[kind]}">{img}</a>' if kind in links else img
 
 
 def tree(root, folders):
@@ -111,7 +109,7 @@ def tree(root, folders):
 
 
 def trees():
-    """Every project of the organisation: Windows, Linux, AI and self-hosted, each in its own section."""
+    """Every project of the organisation: AI, Windows, Linux and self-hosted, each in its own section."""
     jump = " · ".join(f'<a href="{c.GITHUB}#user-content-{key}">{title}</a>' for key, title, _ in c.TREE)
     parts = ["<pre><b>Human:</b> Show me everything.\n<b>AI:</b> Here you go. I sorted it. You are welcome.</pre>", f"<p><b>{jump}</b></p>"]
     for key, title, folders in c.TREE:
@@ -120,7 +118,7 @@ def trees():
 
 
 QUESTIONS = [
-    ("How do I install an app?", "Open its page, go to <b>Releases</b>, and download the installer (on Linux, copy the commands). The number next to each name is the latest version."),
+    ("How do I install an app?", "Open its page, go to <b>Releases</b>, and download the installer (on Linux, copy the commands). The <b>release</b> button next to each name opens the latest version."),
     ("Windows shows a warning. Is that normal?", "Yes. The installers are not signed, because a certificate is paid every year. SmartScreen may show a warning the first time, and an antivirus may flag an app by mistake. Download only from the releases here, compare the SHA-256 with the one published there, and do not run the file if it differs. Never turn off your antivirus for it. The source code is there if you want to check."),
     ("Is there a warranty?", "No. Everything is provided as is, without warranty of any kind, and you use it at your own risk. To the extent permitted by law, the author is not liable for any damage or loss of data. Only the repositories and releases of MrAurevo are official: the author is not responsible for copies, modified versions or downloads offered anywhere else."),
     ("Who writes the code?", "AI does. A human has the ideas, tests every app and decides when it ships."),
