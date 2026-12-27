@@ -20,8 +20,13 @@ def get(name, label="", text=None):
 
 
 def shot(key, name, eager=False, chip=""):
+    style = ""
+    if key in c.CROP:
+        x, y, w, whole = c.CROP[key]
+        style = f' style="width:{whole / w:.2%};margin:-{y / w:.2%} 0 0 -{x / w:.2%}"'
+    img = f'<img src="img/shots/{key}.webp" alt="{e(name)}" loading="{"eager" if eager else "lazy"}"{style}>'
     return (f'<button class="shot" data-shot="{key}" aria-label="{e(name)}: enlarge the screenshot">'
-            f'<img src="img/shots/{key}.webp" alt="{e(name)}" loading="{"eager" if eager else "lazy"}">{f"<i>{chip}</i>" if chip else ""}</button>')
+            f'{f"<i>{chip}</i>" if chip else ""}{f"<span>{img}</span>" if style else img}</button>')
 
 
 def clip(key, name):
@@ -33,13 +38,13 @@ def icon(key):
     return f'<img class="icon" src="img/icons/{key}.webp" alt="" width="40" height="40" loading="lazy">'
 
 
-def both(x, tag="h3"):
-    """An app shown once for both systems: Windows on the left of the picture, Linux on the right, one button each."""
+def both(x, tag="h3", split=True):
+    """An app shown once for both systems, one button each. Windows on the left of the picture, Linux on the right,
+    or one whole picture (split=False) when the app looks the same on both."""
     wk, wr, lk, lr, en, fr, den, dfr = x
     sides = [(k, r, s) for k, r, s in ((wk, wr, "Windows"), (lk, lr, "Linux")) if r]
     big = tag == "h2"
-    # The big one looks the same on both systems: one whole picture is enough.
-    pictures = shot(wk, en, True) if big else "".join(shot(k, f"{en}, {s}", False, s) for k, _, s in sides)
+    pictures = "".join(shot(k, f"{en}, {s}", False, s) for k, _, s in sides) if split else shot(wk, en, big)
     name = en if en == fr else t(en, fr)
     gets = "".join(get(r, f"{en} for {s}", f"↓ {s}") for _, r, s in sides)
     if len(sides) == 2:
@@ -96,7 +101,7 @@ def visits():
 def page():
     ak, ar, an, aen, afr = c.AI_MAIN
     values = {
-        "FEATURED": both(c.FEATURED, "h2"), "HUBS": "\n".join(map(both, c.HUBS)), "NEWS": "\n".join(map(both, c.NEWS)),
+        "FEATURED": both(c.FEATURED, "h2", False), "HUBS": "\n".join(map(both, c.HUBS)), "NEWS": "\n".join(both(x, split=False) for x in c.NEWS),
         "APPS": "\n".join(map(row, c.APPS)), "LINUX_APPS": "\n".join(map(row, c.LINUX_APPS)),
         "AI_CLIP": clip(ak, an), "AI_TEXT": t(aen, afr, "p"), "AI_REPO": repo(ar),
         "AI_TOOLS": "\n".join(map(line, c.AI_TOOLS)), "SMALL": "\n".join(map(line, c.SMALL)),

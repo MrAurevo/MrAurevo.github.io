@@ -60,6 +60,16 @@ NEWS = [
      "Actualités et cours des cryptomonnaies dans un lecteur local."),
 ]
 
+# The part of a screenshot shown on a card, so that it can be read: left, top, width of the part, width of the whole picture.
+CROP = {
+    "hub-systeme": (246, 136, 405, 1200), "hub-systeme-linux": (296, 122, 405, 1190),
+    "hub-reseau": (246, 136, 465, 1200), "hub-reseau-linux": (292, 66, 430, 1190),
+    "hub-securite": (246, 136, 440, 1200), "hub-securite-linux": (290, 170, 480, 1190),
+    "hub-utilitaires": (246, 136, 440, 1200), "hub-utilitaires-linux": (292, 366, 440, 1190),
+    "hub-dev-linux": (0, 34, 800, 1190), "linux-command": (0, 30, 880, 1200),
+    "pluriview": (276, 210, 670, 1280), "gamingview": (276, 210, 670, 1280), "cryptoview": (276, 210, 670, 1280),
+}
+
 # Apps that exist on one system only. key (picture name), repository, name, English, French
 APPS = [
     ("qrtools", "QrTools", "QrTools",
@@ -255,7 +265,7 @@ TREE = [
 ]
 
 # Crypto Tracker for Linux stays on the Mr-Aurevo-X profile.
-LINUX = "https://github.com/Mr-Aurevo-X#user-content-linux"
+LINUX = "https://github.com/Mr-Aurevo-X/linux-flatpak-releases"
 DISCORD = "https://discord.com/users/406891052516114442"
 YOUTUBE = "https://www.youtube.com/@MrAurevoYT"
 TIKTOK = "https://www.tiktok.com/@mraurevo"
