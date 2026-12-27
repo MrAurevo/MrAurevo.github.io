@@ -25,9 +25,9 @@
 <header class="top">
   <a class="brand" href="#top">Mr-Aurevo</a>
   <nav aria-label="Sections">
+    <a href="#ai"><span lang="en">AI tools</span><span lang="fr">Outils IA</span></a>
     <a href="#apps"><span lang="en">Apps</span><span lang="fr">Apps</span></a>
     <a href="#linux">Linux</a>
-    <a href="#ai"><span lang="en">AI tools</span><span lang="fr">Outils IA</span></a>
     <a href="#made"><span lang="en">How it's made</span><span lang="fr">Fabrication</span></a>
     <a href="#support"><span lang="en">Support</span><span lang="fr">Soutenir</span></a>{{CONTACT_NAV}}
   </nav>
@@ -52,41 +52,6 @@
   <p><b><span lang="en">Open source</span><span lang="fr">Code ouvert</span></b><span lang="en">Anyone can read the code.</span><span lang="fr">Tout le monde peut lire le code.</span></p>
 </section>
 
-<section class="band feature" id="apps">
-  {{FEATURED_SHOT}}
-  <div>
-    <h2>Dashboard</h2>
-    {{FEATURED_TEXT}}
-    <p class="acts">{{FEATURED_GET}}<a href="{{FEATURED_REPO}}"><span lang="en">Details</span><span lang="fr">Détails</span></a></p>
-  </div>
-</section>
-
-<section class="band">
-  <h2>PC Command</h2>
-  <p class="sub"><span lang="en">Four toolboxes for looking after a Windows PC. They ask for administrator rights.</span><span lang="fr">Quatre boîtes à outils pour entretenir un PC Windows. Elles demandent les droits d'administrateur.</span></p>
-  <div class="grid two">
-{{HUBS}}
-  </div>
-</section>
-
-<section class="band">
-  <h2><span lang="en">One app, one job</span><span lang="fr">Une app, une tâche</span></h2>
-  <div class="filters" role="group" aria-label="Filter"><button data-filter="" aria-pressed="true"><span lang="en">All</span><span lang="fr">Toutes</span></button>{{FILTERS}}</div>
-  <div class="grid three" id="list">
-{{APPS}}
-  </div>
-  <p class="note"><span lang="en">The installers are not signed, so Windows SmartScreen may show a warning.</span><span lang="fr">Les installeurs ne sont pas signés : Windows SmartScreen peut afficher un avertissement.</span></p>
-</section>
-
-<section class="band" id="linux">
-  <h2><span lang="en">On Linux</span><span lang="fr">Sur Linux</span></h2>
-  <p class="sub"><span lang="en">Eighteen apps, as Flatpaks. The download page gives you the commands to copy and paste.</span><span lang="fr">Dix-huit apps, en Flatpak. La page de téléchargement te donne les commandes à copier-coller.</span></p>
-  <div class="grid three">
-{{LINUX_APPS}}
-  </div>
-  <p class="note"><span lang="en">The screenshots are examples: no real personal data. The three news readers show the public news of the day.</span><span lang="fr">Les captures sont des exemples : aucune donnée personnelle réelle. Les trois lecteurs d'actualité montrent les nouvelles publiques du jour.</span></p>
-</section>
-
 <section class="band" id="ai">
   <h2><span lang="en">For people who work with AI</span><span lang="fr">Pour ceux qui travaillent avec l'IA</span></h2>
   <div class="ai">
@@ -95,6 +60,39 @@
 {{AI_TOOLS}}
     </ul>
   </div>
+</section>
+
+<section class="band feature" id="apps">
+  {{FEATURED}}
+</section>
+
+<section class="band">
+  <h2>PC Command</h2>
+  <p class="sub"><span lang="en">The toolboxes for looking after a PC. On Windows, they ask for administrator rights.</span><span lang="fr">Les boîtes à outils pour entretenir un PC. Sur Windows, elles demandent les droits d'administrateur.</span></p>
+  <div class="grid three">
+{{HUBS}}
+  </div>
+</section>
+
+<section class="band">
+  <h2><span lang="en">The news</span><span lang="fr">L'actualité</span></h2>
+  <div class="grid three">
+{{NEWS}}
+  </div>
+</section>
+
+<section class="band sides">
+  <div id="windows">
+    <h2><span lang="en">Only on Windows</span><span lang="fr">Seulement sur Windows</span></h2>
+    <p class="note"><span lang="en">The installers are not signed, so Windows SmartScreen may show a warning. This is true for every Windows app here.</span><span lang="fr">Les installeurs ne sont pas signés : Windows SmartScreen peut afficher un avertissement. C'est vrai pour toutes les apps Windows du site.</span></p>
+{{APPS}}
+  </div>
+  <div id="linux">
+    <h2><span lang="en">Only on Linux</span><span lang="fr">Seulement sur Linux</span></h2>
+    <p class="note"><span lang="en">Every Linux app here is a Flatpak. The download page gives you the commands to copy and paste.</span><span lang="fr">Toutes les apps Linux du site sont en Flatpak. La page de téléchargement te donne les commandes à copier-coller.</span></p>
+{{LINUX_APPS}}
+  </div>
+  <p class="note wide"><span lang="en">The screenshots are examples: no real personal data. The news readers show the public news of the day.</span><span lang="fr">Les captures sont des exemples : aucune donnée personnelle réelle. Les lecteurs d'actualité montrent les nouvelles publiques du jour.</span></p>
 </section>
 
 <section class="made" id="made">

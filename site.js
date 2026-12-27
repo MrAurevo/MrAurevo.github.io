@@ -12,11 +12,6 @@
     try { localStorage.setItem("lang", b.dataset.lang); } catch (_) {}
   }));
 
-  all("[data-filter]").forEach((b) => b.addEventListener("click", () => {
-    all("[data-filter]").forEach((x) => x.setAttribute("aria-pressed", x === b));
-    all("#list article").forEach((a) => { a.hidden = b.dataset.filter !== "" && a.dataset.cat !== b.dataset.filter; });
-  }));
-
   const zoom = document.getElementById("zoom");
   all("[data-shot]").forEach((b) => b.addEventListener("click", () => {
     const from = b.querySelector("img"), to = zoom.querySelector("img");

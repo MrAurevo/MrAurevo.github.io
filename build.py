@@ -14,14 +14,14 @@ def repo(name):
     return f"https://github.com/{c.owner(name)}/{name}"
 
 
-def get(name, label="", cls="get"):
-    return (f'<a class="{cls}" href="{repo(name)}/releases/latest" aria-label="Download {e(label)}">'
-            f'{t("Download", "Télécharger")}</a>')
+def get(name, label="", text=None):
+    return (f'<a class="get" href="{repo(name)}/releases/latest" aria-label="Download {e(label)}">'
+            f'{text or t("Download", "Télécharger")}</a>')
 
 
-def shot(key, name, eager=False):
+def shot(key, name, eager=False, chip=""):
     return (f'<button class="shot" data-shot="{key}" aria-label="{e(name)}: enlarge the screenshot">'
-            f'<img src="img/shots/{key}.webp" alt="{e(name)}" loading="{"eager" if eager else "lazy"}"></button>')
+            f'<img src="img/shots/{key}.webp" alt="{e(name)}" loading="{"eager" if eager else "lazy"}">{f"<i>{chip}</i>" if chip else ""}</button>')
 
 
 def clip(key, name):
@@ -29,24 +29,32 @@ def clip(key, name):
             f'controls muted loop playsinline preload="none" aria-label="{e(name)}: silent demo video"></video>')
 
 
-def app(a):
-    k, r, n, cat, en, fr = a
-    icon = f'<img class="icon" src="img/icons/{k}.webp" alt="" width="40" height="40" loading="lazy">' if (HERE / f"img/icons/{k}.webp").exists() else ""
+def icon(key):
+    return f'<img class="icon" src="img/icons/{key}.webp" alt="" width="40" height="40" loading="lazy">'
+
+
+def both(x, tag="h3"):
+    """An app shown once for both systems: Windows on the left of the picture, Linux on the right, one button each."""
+    wk, wr, lk, lr, en, fr, den, dfr = x
+    sides = [(k, r, s) for k, r, s in ((wk, wr, "Windows"), (lk, lr, "Linux")) if r]
+    big = tag == "h2"
+    pictures = "".join(shot(k, f"{en}, {s}", big, s) for k, _, s in sides)
+    name = en if en == fr else t(en, fr)
+    gets = "".join(get(r, f"{en} for {s}", f"↓ {s}") for _, r, s in sides)
+    if len(sides) == 2:
+        details = f'<span class="more">{t("Details:", "Détails :")} ' + " · ".join(f'<a href="{repo(r)}">{s}</a>' for _, r, s in sides) + "</span>"
+    else:
+        details = f'<a href="{repo(sides[0][1])}">{t("Details", "Détails")}</a>'
+    return (f'<article><div class="split">{pictures}</div><div class="body"><{tag}>{"" if big else icon(wk or lk)}{name}</{tag}>'
+            f'{t(den, dfr, "p")}<p class="acts">{gets}{details}</p></div></article>')
+
+
+def row(a):
+    """An app of one system only: small picture, then text."""
+    k, r, n, en, fr = a
     note = f'<p class="fine">{t(*c.NOTES[k])}</p>' if k in c.NOTES else ""
-    return (f'<article data-cat="{cat}">{shot(k, n)}<div class="body"><h3>{icon}{n}</h3>{t(en, fr, "p")}{note}'
+    return (f'<article class="row">{shot(k, n)}<div class="body"><h3>{icon(k)}{n}</h3>{t(en, fr, "p")}{note}'
             f'<p class="acts">{get(r, n)}<a href="{repo(r)}">{t("Details", "Détails")}</a></p></div></article>')
-
-
-def hub(h):
-    k, r, en, fr, den, dfr = h
-    return (f'<article>{shot(k, en)}<div class="body"><h3><img class="icon" src="img/icons/{k}.webp" alt="" width="40" height="40" loading="lazy">'
-            f'{t(en, fr)}</h3>{t(den, dfr, "p")}<p class="acts">{get(r, "PC Command " + en)}<a href="{repo(r)}">{t("Details", "Détails")}</a></p></div></article>')
-
-
-def linux(a):
-    k, r, en, fr, den, dfr = a
-    return (f'<article>{shot(k, en + " for Linux")}<div class="body"><h3><img class="icon" src="img/icons/{k}.webp" alt="" width="40" height="40" loading="lazy">'
-            f'{en if en == fr else t(en, fr)}</h3>{t(den, dfr, "p")}<p class="acts">{get(r, en + " for Linux")}<a href="{repo(r)}">{t("Details", "Détails")}</a></p></div></article>')
 
 
 def line(x):
@@ -85,14 +93,10 @@ def visits():
 
 
 def page():
-    fk, fr_, fn, fen, ffr = c.FEATURED
     ak, ar, an, aen, afr = c.AI_MAIN
     values = {
-        "FEATURED_SHOT": shot(fk, fn, True), "FEATURED_TEXT": t(fen, ffr, "p"),
-        "FEATURED_GET": get(fr_, fn, "btn"), "FEATURED_REPO": repo(fr_),
-        "HUBS": "\n".join(map(hub, c.HUBS)), "APPS": "\n".join(map(app, c.APPS)),
-        "LINUX_APPS": "\n".join(map(linux, c.LINUX_APPS)),
-        "FILTERS": "".join(f'<button data-filter="{k}" aria-pressed="false">{t(en, fr)}</button>' for k, en, fr in c.CATEGORIES),
+        "FEATURED": both(c.FEATURED, "h2"), "HUBS": "\n".join(map(both, c.HUBS)), "NEWS": "\n".join(map(both, c.NEWS)),
+        "APPS": "\n".join(map(row, c.APPS)), "LINUX_APPS": "\n".join(map(row, c.LINUX_APPS)),
         "AI_CLIP": clip(ak, an), "AI_TEXT": t(aen, afr, "p"), "AI_REPO": repo(ar),
         "AI_TOOLS": "\n".join(map(line, c.AI_TOOLS)), "SMALL": "\n".join(map(line, c.SMALL)),
         "CONTACT": contact(), "CONTACT_NAV": '\n    <a href="#contact">Contact</a>' if c.FORM_KEY else "",
