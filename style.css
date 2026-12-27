@@ -50,7 +50,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-he
 .acts a:not(.btn,.get){padding:10px 0;color:var(--soft)}
 .shot{display:block;width:100%;padding:0;border-radius:6px;overflow:hidden;background:#000;box-shadow:0 0 0 1px var(--line);cursor:zoom-in}
 .shot img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:0 0}
-.feature .shot img{aspect-ratio:7/6}
+.feature .shot img{aspect-ratio:1064/681}
 .shot:hover{box-shadow:0 0 0 2px var(--red)}
 [data-shot=voidblob] img{object-position:12% 50%}
 
