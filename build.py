@@ -32,7 +32,8 @@ def clip(key, name):
 def app(a):
     k, r, n, cat, en, fr = a
     icon = f'<img class="icon" src="img/icons/{k}.webp" alt="" width="40" height="40" loading="lazy">' if (HERE / f"img/icons/{k}.webp").exists() else ""
-    return (f'<article data-cat="{cat}">{shot(k, n)}<div class="body"><h3>{icon}{n}</h3>{t(en, fr, "p")}'
+    note = f'<p class="fine">{t(*c.NOTES[k])}</p>' if k in c.NOTES else ""
+    return (f'<article data-cat="{cat}">{shot(k, n)}<div class="body"><h3>{icon}{n}</h3>{t(en, fr, "p")}{note}'
             f'<p class="acts">{get(r, n)}<a href="{repo(r)}">{t("Details", "Détails")}</a></p></div></article>')
 
 

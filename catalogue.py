@@ -75,6 +75,12 @@ APPS = [
      "Une petite créature sur ton bureau qui réagit à la mémoire, au processeur et au disque."),
 ]
 
+# Small print under an app's description.
+NOTES = {
+    "gamechangelog": ("Unofficial app, not affiliated with Valve, Steam, SteamDB or any game publisher.",
+                      "Application non officielle, sans aucun lien avec Valve, Steam, SteamDB ni les éditeurs de jeux."),
+}
+
 AI_MAIN = ("ai-interact", "AI-Interact", "AI-Interact",
            "See what your AI assistants do, check it, undo it, and make them work together. For Claude Code, Codex and others. Source code only for now.",
            "Vois ce que font tes assistants IA, vérifie-le, annule-le et fais-les travailler ensemble. Pour Claude Code, Codex et d'autres. Code source seulement pour l'instant.")
