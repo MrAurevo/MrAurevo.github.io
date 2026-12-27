@@ -93,9 +93,6 @@ AI_TOOLS = [
     ("describe-a-voice", "describe-a-voice",
      "Describe a voice in words, get it, and make it speak offline.",
      "Décris une voix avec des mots, obtiens-la et fais-la parler hors ligne."),
-    ("ai-brain-visualizer", "AI Brain",
-     "A live 3D view of what your coding agents are doing.",
-     "Une vue 3D en direct de ce que font tes agents de code."),
 ]
 
 SMALL = [
