@@ -2,7 +2,7 @@
 
 The Mr-Aurevo website: [mraurevo.com](https://mraurevo.com)
 
-Static page on GitHub Pages. No framework, no cookies. The visit counter (GoatCounter) is off when its code in `catalogue.py` is empty.
+Static page on GitHub Pages. No framework, no cookies. The visit counter (GoatCounter) is off when its code in `catalogue.py` is empty. `.github/workflows/visits.yml` copies the total to the `visits` branch every 3 hours, and the page shows that copy.
 
 | File | Role |
 |---|---|

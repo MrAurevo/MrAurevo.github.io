@@ -1,0 +1,30 @@
+# Copies the total number of visits from GoatCounter to the "visits" branch, which the page reads.
+# Asking GoatCounter from the page does not work for everyone: Brave and ad blockers stop it.
+name: Visits
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: visits
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Copy the total
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          count=$(curl -fsS --retry 3 --max-time 20 https://mraurevo.goatcounter.com/counter/TOTAL.json | jq -r .count | tr -cd '0-9')
+          [ -n "$count" ] || { echo "No number in the answer"; exit 1; }
+          old=$(curl -fsS --max-time 20 "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/visits/visits.json" | jq -r .count || true)
+          echo "before: ${old:-none}, now: $count"
+          [ "$count" != "$old" ] || exit 0
+          # One commit, replaced each time: the branch keeps no history.
+          git init -q -b visits . && gh auth setup-git
+          printf '{"count":%s}\n' "$count" > visits.json
+          git add visits.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Visits: $count"
+          git push -q --force "https://github.com/$GITHUB_REPOSITORY.git" visits

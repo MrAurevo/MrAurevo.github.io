@@ -48,10 +48,12 @@
     setTimeout(() => { b.innerHTML = before; }, 1500);
   }));
 
-  // Total number of visits: stays hidden if the counter does not answer (ad blocker, setting off).
+  // Total number of visits: stays hidden if the number does not come.
   const visits = document.querySelector("[data-visits]");
   if (visits) fetch(visits.dataset.visits).then((r) => (r.ok ? r.json() : Promise.reject())).then(({ count }) => {
-    visits.querySelector("b").textContent = count;
+    if (!Number.isInteger(count)) return;
+    visits.querySelector("b").textContent = String(count).replace(/\B(?=(\d{3})+$)/g, "\u202f");
+    visits.classList.toggle("single", count === 1);
     visits.hidden = false;
   }).catch(() => {});
 }

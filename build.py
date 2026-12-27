@@ -82,9 +82,18 @@ def contact():
 def visits():
     if not c.COUNTER:
         return ""
-    total = f'<span class="visits" data-visits="https://{c.COUNTER}.goatcounter.com/counter/TOTAL.json" hidden>{t("Total:", "Total :")} <b></b></span>' if c.COUNTER_VISIBLE else ""
-    return f'<span class="fine">{t("Visits are counted by GoatCounter, without cookies.", "Les visites sont comptées par GoatCounter, sans cookies.")}{total}</span>'
+    return f'<span class="fine">{t("Visits are counted by GoatCounter, without cookies.", "Les visites sont comptées par GoatCounter, sans cookies.")}</span>'
 
+
+def total():
+    """The big number of visits above the footer. The page reads a copy made by .github/workflows/visits.yml."""
+    if not (c.COUNTER and c.COUNTER_VISIBLE):
+        return ""
+    return f'''<p class="visits" data-visits="https://raw.githubusercontent.com/MrAurevo/MrAurevo.github.io/visits/visits.json" hidden>
+  <b></b><span class="one">{t("visit", "visite")}</span><span class="many">{t("visits", "visites")}</span>
+</p>
+
+'''
 
 def page():
     ak, ar, an, aen, afr = c.AI_MAIN
@@ -94,7 +103,7 @@ def page():
         "AI_CLIP": clip(ak, an), "AI_TEXT": t(aen, afr, "p"), "AI_REPO": repo(ar),
         "AI_TOOLS": "\n".join(map(line, c.AI_TOOLS)), "SMALL": "\n".join(map(line, c.SMALL)),
         "CONTACT": contact(),
-        "VISITS": visits(),
+        "VISITS": visits(), "TOTAL": total(),
         "COUNT_SCRIPT": f'\n<script data-goatcounter="https://{c.COUNTER}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>' if c.COUNTER else "",
         "WALLETS": "\n".join(f'<li><b>{a}</b><span>{n}</span><code>{w}</code><button data-copy="{w}" aria-label="Copy the {a} address on {n}">{t("Copy", "Copier")}</button></li>' for a, n, w in c.WALLETS),
         **{k: getattr(c, k) for k in ("LINUX", "DISCORD", "YOUTUBE", "TIKTOK", "GITHUB", "SITE")},
