@@ -136,9 +136,14 @@ LINUX_APPS = [
 ]
 
 # Small print under an app's description.
+# More pictures of an app, shown small under its text. key: (picture name, what it shows)
+MORE_SHOTS = {
+    "crypto-tracker": [("crypto-tracker-transactions", "transactions"), ("crypto-tracker-allocation", "allocation"), ("crypto-tracker-charts", "charts")],
+}
+
 NOTES = {
-    "crypto-tracker": ("The picture is shown as an example.",
-                       "La photo est à titre d'exemple."),
+    "crypto-tracker": ("The pictures are examples: the figures are made up.",
+                       "Les photos sont à titre d'exemple : les chiffres sont fictifs."),
     "gamechangelog": ("Unofficial app, not affiliated with Valve, Steam, SteamDB or any game publisher.",
                       "Application non officielle, sans aucun lien avec Valve, Steam, SteamDB ni les éditeurs de jeux."),
 }
