@@ -1,4 +1,4 @@
-// Header animation: rain, a lightning strike now and then, and, once per visit to the page,
+// Header animation: code scrolling on the left and in the glasses of the picture, rain, a lightning strike now and then, and, once per visit to the page,
 // the name glitches and the tagline is typed again.
 // On by default for everyone, on purpose; the button in the header turns it off and the choice is kept.
 // Nothing runs while the header is off screen.
@@ -6,6 +6,52 @@
   const hero = document.querySelector(".hero");
   let on = true, stop = null;
   try { const saved = localStorage.getItem("motion"); if (saved) on = saved === "on"; } catch (_) {}
+
+  // The code on the left, coloured like in an editor. It stays, still, when the animation is off.
+  const SOURCE = `def think(human, ai):
+    idea = human.ask()
+    code = ai.build(idea)
+    while not works(code):
+        code = ai.fix(code)
+    return human.test(code)
+
+git commit -m "it works"
+
+model = load("local")
+app = think(me, ai)
+app.ship(free=True)
+
+# no account, no telemetry
+def install(app):
+    app.open()
+    return app.use()
+
+for bug in human.find(app):
+    app = ai.fix(bug)
+    human.test(app)
+
+git commit -m "fixed it"
+
+if human.happy(app):
+    release(app, price=0)
+else:
+    app = think(me, ai)
+
+git push
+`;
+  const KIND = { k: /^(def|while|not|return|for|in|if|else)$/, g: /^(git|True|0)$/, h: /^(human|me)$/, a: /^ai$/,
+    f: /^(think|ask|build|works|fix|test|load|ship|commit|push|install|open|use|find|happy|release)$/ };
+  const code = document.createElement("pre"), roll = document.createElement("div");
+  code.className = "code";
+  code.setAttribute("aria-hidden", "true");
+  for (const part of (SOURCE + "\n" + SOURCE + "\n").split(/(#.*|"[^"]*"|\w+)/)) {
+    const kind = part[0] === "#" ? "c" : part[0] === '"' ? "s" : Object.keys(KIND).find((k) => KIND[k].test(part));
+    if (!kind) { roll.append(part); continue; }
+    const piece = document.createElement("span");
+    piece.className = kind; piece.textContent = part; roll.append(piece);
+  }
+  code.append(roll);
+  hero.querySelector("picture").after(code);
 
   const button = document.createElement("button");
   button.className = "motion";
@@ -126,8 +172,11 @@
       rain(dt); lightning(now);
     }
     size();
+    const face = document.querySelector(".face");
+    face.classList.add("run");
     const resized = new ResizeObserver(size), seen = new IntersectionObserver(([e]) => {
       cancelAnimationFrame(frame);
+      code.classList.toggle("run", e.isIntersecting);
       if (e.isIntersecting) { last = performance.now(); next = Math.max(next, last + 2500); frame = requestAnimationFrame(draw); }
     });
     resized.observe(hero); seen.observe(hero);
@@ -146,7 +195,7 @@
 
     return () => {
       clearTimeout(wait); cancelAnimationFrame(frame);
-      resized.disconnect(); seen.disconnect(); canvas.remove();
+      resized.disconnect(); seen.disconnect(); canvas.remove(); code.classList.remove("run"); face.classList.remove("run");
       name.classList.remove("glitch");
       if (endTyping) endTyping();
     };
