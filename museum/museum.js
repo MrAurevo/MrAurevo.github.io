@@ -87,7 +87,7 @@ if (document.documentElement.classList.contains("js")) {
     pidtown: `${RAW}pidtown/HEAD/docs/demo.gif`,
     "install-receipt": `${RAW}install-receipt/HEAD/docs/demo.gif`,
     "ai-brain": `${RAW}ai-brain-visualizer/HEAD/docs/galaxy.png`,
-    overwrapped: "https://mr-aurevo-x.github.io/overwrapped/preview.jpg",
+    overwrapped: "https://mraurevo.com/overwrapped/preview.jpg",
   };
 
   /* ---------- the plain list, read once ---------- */
