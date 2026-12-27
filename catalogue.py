@@ -118,7 +118,7 @@ DISCORD = "https://discord.com/users/406891052516114442"
 YOUTUBE = "https://www.youtube.com/@MrAurevoYT"
 TIKTOK = "https://www.tiktok.com/@mraurevo"
 GITHUB = "https://github.com/MrAurevo"
-SITE = "https://mraurevo.github.io"
+SITE = "https://mraurevo.com"
 
 # Same addresses as on the Mr-Aurevo-X profile. Never retype one: copy it.
 WALLETS = [

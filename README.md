@@ -1,6 +1,6 @@
 # MrAurevo.github.io
 
-The Mr-Aurevo website: [mraurevo.github.io](https://mraurevo.github.io)
+The Mr-Aurevo website: [mraurevo.com](https://mraurevo.com)
 
 Static page on GitHub Pages. No framework, no tracking.
 
