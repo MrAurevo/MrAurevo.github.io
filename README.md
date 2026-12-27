@@ -12,7 +12,6 @@ Static page on GitHub Pages. No framework, no tracking.
 | `build.py` | Writes `index.html`, and the organisation page if `../MrAurevo-profile` exists |
 | `icons.py` | Refreshes `img/icons` from the official app icons |
 | `video/` | Demo videos and their first picture |
-| `museum/` | The 3D museum, with its own list in `museum/index.html` |
 | `img/` | Pictures, icons and screenshots, shared by both |
 
 After an edit, run `python build.py`.
