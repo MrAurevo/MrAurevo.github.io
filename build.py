@@ -43,6 +43,12 @@ def hub(h):
             f'{t(en, fr)}</h3>{t(den, dfr, "p")}<p class="acts">{get(r, "PC Command " + en)}<a href="{repo(r)}">{t("Details", "Détails")}</a></p></div></article>')
 
 
+def linux(a):
+    k, r, en, fr, den, dfr = a
+    return (f'<article>{shot(k, en + " for Linux")}<div class="body"><h3><img class="icon" src="img/icons/{k}.webp" alt="" width="40" height="40" loading="lazy">'
+            f'{en if en == fr else t(en, fr)}</h3>{t(den, dfr, "p")}<p class="acts">{get(r, en + " for Linux")}<a href="{repo(r)}">{t("Details", "Détails")}</a></p></div></article>')
+
+
 def line(x):
     r, n, en, fr = x
     return f'<li><a href="{repo(r)}"><b>{n}</b>{t(en, fr)}</a></li>'
@@ -55,6 +61,7 @@ def page():
         "FEATURED_SHOT": shot(fk, fn, True), "FEATURED_TEXT": t(fen, ffr, "p"),
         "FEATURED_GET": get(fr_, fn, "btn"), "FEATURED_REPO": repo(fr_),
         "HUBS": "\n".join(map(hub, c.HUBS)), "APPS": "\n".join(map(app, c.APPS)),
+        "LINUX_APPS": "\n".join(map(linux, c.LINUX_APPS)),
         "FILTERS": "".join(f'<button data-filter="{k}" aria-pressed="false">{t(en, fr)}</button>' for k, en, fr in c.CATEGORIES),
         "AI_CLIP": clip(ak, an), "AI_TEXT": t(aen, afr, "p"), "AI_REPO": repo(ar),
         "AI_TOOLS": "\n".join(map(line, c.AI_TOOLS)), "SMALL": "\n".join(map(line, c.SMALL)),
@@ -104,10 +111,10 @@ def tree():
 
 
 QUESTIONS = [
-    ("How do I install an app?", "Open its page, go to <b>Releases</b>, and download the installer. The number next to each name is the latest version."),
+    ("How do I install an app?", "Open its page, go to <b>Releases</b>, and download the installer (on Linux, copy the commands). The number next to each name is the latest version."),
     ("Windows shows a warning. Is that normal?", "Yes. The installers are not signed, because a certificate is paid every year. SmartScreen may show a warning the first time. The source code is there if you want to check."),
     ("Who writes the code?", "AI does. A human has the ideas, tests every app and decides when it ships."),
-    ("And Linux?", f'The Linux apps are <a href="{c.LINUX}">on the Mr-Aurevo-X profile</a> for now.'),
+    ("And Linux?", "The Linux apps are in the <b>linux</b> folder above. They are Flatpaks: each release page has the commands to copy and paste."),
     ("I found a bug.", "Open an issue on the page of the app. French and English are both fine."),
 ]
 
@@ -122,7 +129,7 @@ def readme():
         tile(repo("LocalCrypt"), "localcrypt", "LocalCrypt: files nobody else opens", 33.33),
         tile(repo("SoftTunes"), "softtunes", "SoftTunes: Windows, ready to play", 33.33),
         tile(c.SITE, "windows", "All the Windows apps", 50),
-        tile(c.LINUX, "linux", "All the Linux apps", 50),
+        tile(c.SITE + "/#linux", "linux", "All the Linux apps", 50),
         tile(c.SITE, "website", "Website", 25),
         tile(c.YOUTUBE, "youtube", "YouTube", 25),
         tile(c.TIKTOK, "tiktok", "TikTok", 25),

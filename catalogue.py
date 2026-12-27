@@ -9,6 +9,10 @@ MOVED = [
     "GamingView-Releases", "CryptoView-Releases", "AI-Interact", "install-receipt", "pidtown",
     "Mr-X-Sentinel", "agent-aftercare", "agent-did-what", "stop-asking-me", "if-my-pc-dies",
     "pc-blame", "describe-a-voice",
+    "Forge-Linux", "Diskloom-Linux", "Patchroll-Linux", "Primer-Linux", "Relay-Linux", "Runspill-Linux",
+    "Slagbin-Linux", "Vault-Linux", "Hub-Dev-Linux", "Hub-Reseau-Linux", "Hub-Securite-Linux",
+    "Hub-Systeme-Linux", "Hub-Utilitaires-Linux", "Dashboard-Linux", "CryptoView-Linux",
+    "GamingView-Linux", "PluriView-Linux", "Linux-Command", "FakeVPS",
 ]
 
 
@@ -85,6 +89,64 @@ APPS = [
      "Une petite créature sur ton bureau qui réagit à la mémoire, au processeur et au disque."),
 ]
 
+# The Linux apps. key (picture name), repository, English name, French name, English, French
+LINUX_APPS = [
+    ("hub-systeme-linux", "Hub-Systeme-Linux", "System Hub", "Hub Système",
+     "Health, processes, services, packages, disks and logs.",
+     "Santé, processus, services, paquets, disques et journaux."),
+    ("hub-reseau-linux", "Hub-Reseau-Linux", "Network Hub", "Hub Réseau",
+     "Interfaces, traffic, local network scan, diagnostics and VPN.",
+     "Interfaces, trafic, scan du réseau local, diagnostics et VPN."),
+    ("hub-securite-linux", "Hub-Securite-Linux", "Security Hub", "Hub Sécurité",
+     "Audit, hardening, watched files, certificates and permissions. Not an antivirus.",
+     "Audit, durcissement, fichiers surveillés, certificats et droits. Ce n'est pas un antivirus."),
+    ("hub-utilitaires-linux", "Hub-Utilitaires-Linux", "Utilities Hub", "Hub Utilitaires",
+     "Search, batch rename, hashes, images, PDF, disk map, text and passwords.",
+     "Recherche, renommage en lot, empreintes, images, PDF, carte du disque, texte et mots de passe."),
+    ("hub-dev-linux", "Hub-Dev-Linux", "Dev Hub", "Hub Dev",
+     "Starts and stops your development servers, shows the open ports, and helps with JSON, .env and diffs.",
+     "Lance et arrête tes serveurs de développement, montre les ports ouverts, et aide pour le JSON, les .env et les diffs."),
+    ("linux-command", "Linux-Command", "Linux Command", "Linux Command",
+     "An optional launcher: every Linux app on one screen, with its version.",
+     "Un lanceur facultatif : toutes les apps Linux sur un écran, avec leur version."),
+    ("linux-dashboard", "Dashboard-Linux", "Dashboard", "Dashboard",
+     "Processor, graphics card, memory, disks and network, live.",
+     "Processeur, carte graphique, mémoire, disques et réseau, en direct."),
+    ("forge", "Forge-Linux", "Forge", "Forge",
+     "Extracts zip and tar archives, splits large files and checks SHA-256 sums.",
+     "Extrait les archives zip et tar, découpe les gros fichiers et vérifie les empreintes SHA-256."),
+    ("relay", "Relay-Linux", "Relay", "Relay",
+     "Saved rsync profiles, with a dry run before every real copy.",
+     "Des profils rsync enregistrés, avec un essai à blanc avant la vraie copie."),
+    ("diskloom", "Diskloom-Linux", "Diskloom", "Diskloom",
+     "How much space each Steam game and Proton prefix takes.",
+     "La place prise par chaque jeu Steam et chaque préfixe Proton."),
+    ("patchroll", "Patchroll-Linux", "Patchroll", "Patchroll",
+     "Patch notes and news for the games installed in your Steam library.",
+     "Notes de mise à jour et actualités des jeux installés de ta bibliothèque Steam."),
+    ("primer", "Primer-Linux", "Primer", "Primer",
+     "Proton launch options for each game, and the default audio output.",
+     "Options de lancement Proton pour chaque jeu, et sortie audio par défaut."),
+    ("runspill", "Runspill-Linux", "Runspill", "Runspill",
+     "Steam and Proton logs, hardware temperatures and ping.",
+     "Journaux Steam et Proton, températures du matériel et ping."),
+    ("slagbin", "Slagbin-Linux", "Slagbin", "Slagbin",
+     "Cleans shader caches and orphan Proton prefixes, after you confirm.",
+     "Nettoie les caches de shaders et les préfixes Proton orphelins, après ta confirmation."),
+    ("vault", "Vault-Linux", "Vault", "Vault",
+     "Backs up and restores your game saves, with snapshots.",
+     "Sauvegarde et restaure tes parties, avec des instantanés."),
+    ("linux-pluriview", "PluriView-Linux", "PluriView", "PluriView",
+     "News from Belgium, France, Luxembourg, the EU and the world.",
+     "L'actualité de Belgique, de France, du Luxembourg, de l'UE et du monde."),
+    ("linux-gamingview", "GamingView-Linux", "GamingView", "GamingView",
+     "Games, AI, computing and hardware news.",
+     "L'actualité du jeu vidéo, de l'IA, de l'informatique et du matériel."),
+    ("linux-cryptoview", "CryptoView-Linux", "CryptoView", "CryptoView",
+     "Crypto news and prices in one local reader.",
+     "Actualités et cours des cryptomonnaies dans un lecteur local."),
+]
+
 # Small print under an app's description.
 NOTES = {
     "gamechangelog": ("Unofficial app, not affiliated with Valve, Steam, SteamDB or any game publisher.",
@@ -124,6 +186,9 @@ SMALL = [
     ("Mr-X-Sentinel", "Mr-X-Sentinel",
      "A Discord protection bot you host yourself, with a web dashboard.",
      "Un bot de protection Discord à héberger soi-même, avec un tableau de bord web."),
+    ("FakeVPS", "FakeVPS",
+     "A fake Ubuntu server on your own Linux PC, to rehearse before renting a real one.",
+     "Un faux serveur Ubuntu sur ton PC Linux, pour répéter avant d'en louer un vrai."),
 ]
 
 # The tree on the organisation page (English only). Each folder: name, then its lines:
@@ -169,11 +234,33 @@ TREE = [
         ("💾", "if-my-pc-dies", "if-my-pc-dies", "source", "what you would lose if your PC died tonight"),
         ("🎤", "describe-a-voice", "describe-a-voice", "guide", "describe a voice, get it, use it offline"),
     ]),
+    ("linux", [
+        ("💻", "Hub-Systeme-Linux", "System Hub", "release", "health · processes · packages · disks · logs"),
+        ("📡", "Hub-Reseau-Linux", "Network Hub", "release", "interfaces · traffic · local scan · VPN"),
+        ("🔒", "Hub-Securite-Linux", "Security Hub", "release", "audit · hardening · certificates · permissions"),
+        ("🧰", "Hub-Utilitaires-Linux", "Utilities Hub", "release", "search · hashes · PDF · images · disk map"),
+        ("🔧", "Hub-Dev-Linux", "Dev Hub", "release", "development servers · ports · JSON · .env"),
+        ("🎛️", "Linux-Command", "Linux Command", "release", "every Linux app on one screen (optional)"),
+        ("📊", "Dashboard-Linux", "Dashboard", "release", "CPU · GPU · RAM · disks · network, live"),
+        ("📦", "Forge-Linux", "Forge", "release", "extract · split · SHA-256"),
+        ("🔁", "Relay-Linux", "Relay", "release", "rsync profiles with a dry run"),
+        ("💽", "Diskloom-Linux", "Diskloom", "release", "disk use per Steam game and Proton prefix"),
+        ("📜", "Patchroll-Linux", "Patchroll", "release", "patch notes for your Steam library"),
+        ("🎚️", "Primer-Linux", "Primer", "release", "Proton launch options per game"),
+        ("🌡️", "Runspill-Linux", "Runspill", "release", "Steam and Proton logs · temperatures · ping"),
+        ("🧹", "Slagbin-Linux", "Slagbin", "release", "shader caches and orphan Proton prefixes"),
+        ("💾", "Vault-Linux", "Vault", "release", "game save backups with snapshots"),
+        ("📰", "PluriView-Linux", "PluriView", "release", "Belgium · France · Luxembourg · EU · world"),
+        ("🎮", "GamingView-Linux", "GamingView", "release", "games · AI · computing · hardware"),
+        ("🪙", "CryptoView-Linux", "CryptoView", "release", "crypto news and prices"),
+    ]),
     ("self-hosted", [
         ("👮", "Mr-X-Sentinel", "Mr-X-Sentinel", "release", "a Discord protection bot with a web dashboard"),
+        ("🖥️", "FakeVPS", "FakeVPS", "release", "a fake Ubuntu server on your Linux PC, to rehearse"),
     ]),
 ]
 
+# Crypto Tracker for Linux stays on the Mr-Aurevo-X profile.
 LINUX = "https://github.com/Mr-Aurevo-X#user-content-linux"
 DISCORD = "https://discord.com/users/406891052516114442"
 YOUTUBE = "https://www.youtube.com/@MrAurevoYT"
