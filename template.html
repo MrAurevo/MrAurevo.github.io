@@ -110,22 +110,22 @@
   <p class="sub"><span lang="en">Each one runs on one system only. Pick yours.</span><span lang="fr">Chacune existe sur un seul système. Choisis le tien.</span></p>
 </section>
 <div class="pick" role="group" aria-label="Windows / Linux"><button data-show="all" aria-pressed="true"><span lang="en">All</span><span lang="fr">Tout</span></button><button data-show="win" aria-pressed="false">Windows</button><button data-show="lin" aria-pressed="false">Linux</button></div>
-<section class="band win" id="windows">
+<section class="band sides" style="--n:{{ROWS}};--all:{{ROWS_ALL}}">
+<div class="win" id="windows">
   <h2 class="sys"><span lang="en">On Windows</span><span lang="fr">Sur Windows</span></h2>
   <p class="sub"><span lang="en">The installers are not signed, so Windows SmartScreen may show a warning. This is true for every Windows app here.</span><span lang="fr">Les installeurs ne sont pas signés : Windows SmartScreen peut afficher un avertissement. C'est vrai pour toutes les apps Windows du site.</span></p>
-  <div class="grid three">
+  <div class="grid two">
 {{APPS}}
   </div>
-</section>
-
-<section class="band lin" id="linux">
+</div>
+<div class="lin" id="linux">
   <h2 class="sys"><span lang="en">On Linux</span><span lang="fr">Sur Linux</span></h2>
   <p class="sub"><span lang="en">Every Linux app here is a Flatpak. The download page gives you the commands to copy and paste.</span><span lang="fr">Toutes les apps Linux du site sont en Flatpak. La page de téléchargement te donne les commandes à copier-coller.</span></p>
-  <div class="grid three">
+  <div class="grid two">
 {{LINUX_APPS}}
   </div>
+</div>
 </section>
-
 </div>
 
 <section class="band last">

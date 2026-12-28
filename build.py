@@ -122,7 +122,7 @@ def page():
         "APPS": "\n".join(map(one, c.APPS)), "LINUX_APPS": "\n".join(map(one, c.LINUX_APPS)),
         "AI_CLIP": clip(ak, an), "AI_TEXT": t(aen, afr, "p"), "AI_REPO": repo(ar), "VOICE_REPO": repo("describe-a-voice"),
         "AI_TOOLS": "\n".join(map(line, c.AI_TOOLS)), "SMALL": "\n".join(map(line, c.SMALL)),
-        "CONTACT": contact(), "ABOUT": about(),
+        "CONTACT": contact(), "ROWS": str(max(len(c.APPS), len(c.LINUX_APPS))), "ROWS_ALL": str(max(len(c.APPS), len(c.LINUX_APPS)) + 2), "ABOUT": about(),
         "VISITS": visits(), "TOTAL": total(),
         "COUNT_SCRIPT": f'\n<script data-goatcounter="https://{c.COUNTER}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>' if c.COUNTER else "",
         "WALLETS": "\n".join(f'<li><b>{a}</b><span>{n}</span><code>{w}</code><button data-copy="{w}" aria-label="Copy the {a} address on {n}">{t("Copy", "Copier")}</button></li>' for a, n, w in c.WALLETS),
