@@ -18,8 +18,11 @@
     main.dataset.show = show;
     pick.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.show === show));
   };
-  pick.hidden = false;
-  pick.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) only(b.dataset.show); });
+  pick.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return;
+    only(b.dataset.show);
+    const apps = document.getElementById("apps");
+    if (apps.getBoundingClientRect().top < -200) apps.scrollIntoView();
+  });
   addEventListener("hashchange", () => {
     if (!/^#(windows|linux)$/.test(location.hash) || main.dataset.show === undefined) return;
     only("all"); document.querySelector(location.hash).scrollIntoView();

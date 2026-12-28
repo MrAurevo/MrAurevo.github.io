@@ -64,12 +64,12 @@ def both(x, tag="h3", split=True):
 
 
 def one(a):
-    """An app of one system only: the readable part of its picture, then icon, name and text."""
+    """An app of one system only: its whole picture, then icon, name and text."""
     k, r, n, en, fr = a
     note = f'<p class="fine">{t(*c.NOTES[k])}</p>' if k in c.NOTES else ""
     if k in c.MORE_SHOTS:
         note += f'<div class="shots">{"".join(shot(s, f"{n}, {what}") for s, what in c.MORE_SHOTS[k])}</div>'
-    return (f'<article>{shot(k, n)}<div class="body"><h3>{icon(k)}{n}</h3>{t(en, fr, "p")}{note}'
+    return (f'<article class="whole">{shot(k, n)}<div class="body"><h3>{icon(k)}{n}</h3>{t(en, fr, "p")}{note}'
             f'<p class="acts">{get(r, n)}<a href="{repo(r)}">{t("Details", "Détails")}</a></p></div></article>')
 
 
