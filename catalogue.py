@@ -40,9 +40,9 @@ HUBS = [
     ("hub-utilitaires", "Hub-Utilitaires", "hub-utilitaires-linux", "Hub-Utilitaires-Linux", "Utilities", "Utilitaires",
      "Text, passwords, PDF, images and batch rename. Clipboard and archives on Windows. Search, hashes and disk map on Linux.",
      "Texte, mots de passe, PDF, images et renommage en lot. Presse-papiers et archives sur Windows. Recherche, empreintes et carte du disque sur Linux."),
-    (None, None, "hub-dev-linux", "Hub-Dev-Linux", "Dev", "Dev",
-     "Starts and stops your development servers, shows the open ports, and helps with JSON, .env and diffs.",
-     "Lance et arrête tes serveurs de développement, montre les ports ouverts, et aide pour le JSON, les .env et les diffs."),
+    ("localdock", "LocalDock", "hub-dev-linux", "Hub-Dev-Linux", "Dev", "Dev",
+     "Starts and stops your development servers, shows the open ports, and helps with JSON, .env and diffs. The Windows app was called LocalDock.",
+     "Lance et arrête tes serveurs de développement, montre les ports ouverts, et aide pour le JSON, les .env et les diffs. L'app Windows s'appelait LocalDock."),
     ("pc-command", "PC-Command", "linux-command", "Linux-Command", "PC Command and Linux Command", "PC Command et Linux Command",
      "An optional launcher: every app for your system on one screen, with its version, and one click to open it.",
      "Un lanceur facultatif : toutes les apps de ton système sur un écran, avec leur version, et un clic pour les ouvrir."),
@@ -62,6 +62,7 @@ NEWS = [
 
 # The part of a screenshot shown on a card, so that it can be read: left, top, width of the part, width of the whole picture.
 CROP = {
+    "localdock": (232, 122, 440, 1120),
     "hub-systeme": (246, 136, 405, 1200), "hub-systeme-linux": (296, 122, 405, 1190),
     "hub-reseau": (246, 136, 465, 1200), "hub-reseau-linux": (292, 66, 430, 1190),
     "hub-securite": (246, 136, 440, 1200), "hub-securite-linux": (290, 170, 480, 1190),
@@ -81,9 +82,6 @@ APPS = [
     ("timetools", "TimeTools", "TimeTools",
      "Timestamp converter, stopwatch with laps, timers and Pomodoro.",
      "Convertisseur d'horodatage, chronomètre, minuteurs et Pomodoro."),
-    ("localdock", "LocalDock", "Hub Dev",
-     "Starts and stops your development servers, shows every open local port, and keeps small text tools at hand. Formerly LocalDock.",
-     "Lance et arrête tes serveurs de développement, montre chaque port local ouvert, et garde de petits outils de texte sous la main. Avant : LocalDock."),
     ("pixclean", "PixClean", "PixClean",
      "Removes the location and camera data hidden in your photos, without touching the image.",
      "Retire la position et les données d'appareil cachées dans tes photos, sans toucher à l'image."),
