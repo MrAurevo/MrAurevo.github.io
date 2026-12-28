@@ -69,6 +69,12 @@ CROP = {
     "hub-utilitaires": (246, 136, 440, 1200), "hub-utilitaires-linux": (292, 366, 440, 1190),
     "hub-dev-linux": (0, 34, 800, 1190), "linux-command": (0, 30, 880, 1200), "pc-command": (0, 30, 880, 1200),
     "pluriview": (276, 210, 670, 1280), "gamingview": (276, 210, 670, 1280), "cryptoview": (276, 210, 670, 1280),
+    "qrtools": (590, 243, 570, 1180), "unitconvert": (250, 236, 450, 1120), "timetools": (238, 122, 500, 1080),
+    "pixclean": (236, 300, 470, 1120), "localcrypt": (236, 415, 480, 1164), "canary": (236, 170, 520, 1264),
+    "gamechangelog": (24, 465, 400, 1264), "softtunes": (250, 160, 520, 1280), "voidblob": (0, 5, 600, 1120),
+    "crypto-tracker": (8, 56, 620, 1251), "forge": (250, 94, 520, 950), "relay": (246, 404, 480, 950),
+    "diskloom": (250, 100, 480, 950), "patchroll": (250, 302, 480, 950), "primer": (250, 165, 480, 950),
+    "runspill": (604, 66, 470, 1090), "slagbin": (250, 95, 480, 950), "vault": (250, 160, 480, 950),
 }
 
 # Apps that exist on one system only. key (picture name), repository, name, English, French

@@ -12,6 +12,19 @@
     try { localStorage.setItem("lang", b.dataset.lang); } catch (_) {}
   }));
 
+  // All apps, or one system only. A link to #windows or #linux always finds its section.
+  const main = document.querySelector("main"), pick = document.querySelector(".pick");
+  const only = (show) => {
+    main.dataset.show = show;
+    pick.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.show === show));
+  };
+  pick.hidden = false;
+  pick.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) only(b.dataset.show); });
+  addEventListener("hashchange", () => {
+    if (!/^#(windows|linux)$/.test(location.hash) || main.dataset.show === undefined) return;
+    only("all"); document.querySelector(location.hash).scrollIntoView();
+  });
+
   const zoom = document.getElementById("zoom");
   all("[data-shot]").forEach((b) => b.addEventListener("click", () => {
     const from = b.querySelector("img"), to = zoom.querySelector("img");

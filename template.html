@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mr-Aurevo: free apps for Windows and Linux</title>
 <meta name="description" content="Free Windows and Linux apps that run on your own PC. No account, no telemetry, open source. Made with AI, tested by a human.">
+<link rel="canonical" href="{{SITE}}/">
 <meta property="og:title" content="Mr-Aurevo">
 <meta property="og:description" content="Free Windows and Linux apps. Made with AI, tested by a human.">
 <meta property="og:image" content="{{SITE}}/img/share.jpg?v=2">
@@ -17,6 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Barlow:wght@400;500;600&amp;family=Londrina+Solid&amp;display=swap">
 <link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{{ABOUT}}</script>
 <script>
 // Language: the last choice, else the browser's.
 { let l; try { l = localStorage.getItem("lang"); } catch (_) {}
@@ -84,6 +86,7 @@
 </section>
 
 <section class="band feature" id="apps">
+  <div class="pick" role="group" aria-label="Windows / Linux" hidden><button data-show="all" aria-pressed="true"><span lang="en">All</span><span lang="fr">Tout</span></button><button data-show="win" aria-pressed="false">Windows</button><button data-show="lin" aria-pressed="false">Linux</button></div>
   {{FEATURED}}
 </section>
 
@@ -102,18 +105,24 @@
   </div>
 </section>
 
-<section class="band sides">
-  <div id="windows">
-    <h2><span lang="en">Only on Windows</span><span lang="fr">Seulement sur Windows</span></h2>
-    <p class="note"><span lang="en">The installers are not signed, so Windows SmartScreen may show a warning. This is true for every Windows app here.</span><span lang="fr">Les installeurs ne sont pas signés : Windows SmartScreen peut afficher un avertissement. C'est vrai pour toutes les apps Windows du site.</span></p>
+<section class="band win" id="windows">
+  <h2><span lang="en">Only on Windows</span><span lang="fr">Seulement sur Windows</span></h2>
+  <p class="sub"><span lang="en">The installers are not signed, so Windows SmartScreen may show a warning. This is true for every Windows app here.</span><span lang="fr">Les installeurs ne sont pas signés : Windows SmartScreen peut afficher un avertissement. C'est vrai pour toutes les apps Windows du site.</span></p>
+  <div class="grid three">
 {{APPS}}
   </div>
-  <div id="linux">
-    <h2><span lang="en">Only on Linux</span><span lang="fr">Seulement sur Linux</span></h2>
-    <p class="note"><span lang="en">Every Linux app here is a Flatpak. The download page gives you the commands to copy and paste.</span><span lang="fr">Toutes les apps Linux du site sont en Flatpak. La page de téléchargement te donne les commandes à copier-coller.</span></p>
+</section>
+
+<section class="band lin" id="linux">
+  <h2><span lang="en">Only on Linux</span><span lang="fr">Seulement sur Linux</span></h2>
+  <p class="sub"><span lang="en">Every Linux app here is a Flatpak. The download page gives you the commands to copy and paste.</span><span lang="fr">Toutes les apps Linux du site sont en Flatpak. La page de téléchargement te donne les commandes à copier-coller.</span></p>
+  <div class="grid three">
 {{LINUX_APPS}}
   </div>
-  <p class="note wide"><span lang="en">The screenshots are examples: no real personal data. The news readers show the public news of the day.</span><span lang="fr">Les captures sont des exemples : aucune donnée personnelle réelle. Les lecteurs d'actualité montrent les nouvelles publiques du jour.</span></p>
+</section>
+
+<section class="band last">
+  <p class="note"><span lang="en">The screenshots are examples: no real personal data. The news readers show the public news of the day.</span><span lang="fr">Les captures sont des exemples : aucune donnée personnelle réelle. Les lecteurs d'actualité montrent les nouvelles publiques du jour.</span></p>
 </section>
 
 <section class="made" id="made">

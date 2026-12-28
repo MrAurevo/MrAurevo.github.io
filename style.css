@@ -84,7 +84,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-he
 .feature .split .shot img{aspect-ratio:1064/681}
 .feature .body{padding:0}.feature .body p{color:var(--ink)}.feature .body .acts{margin-top:0}
 .shot:hover{box-shadow:0 0 0 2px var(--gold)}
-[data-shot=voidblob] img{object-position:12% 50%}
 
 .grid{display:grid;gap:34px 28px;margin-top:28px}
 .three{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -98,17 +97,21 @@ article{display:flex;flex-direction:column}
 .split{display:flex;gap:2px;border-radius:6px;overflow:hidden;background:var(--gold);box-shadow:0 0 0 1px var(--line)}
 .split .shot{flex:1;position:relative;border-radius:0;box-shadow:none}.split .shot:hover img{filter:brightness(1.25)}
 .split .shot:focus-visible{outline-offset:-3px}
-.split span{display:block;overflow:hidden;aspect-ratio:8/5}
+.shot span{display:block;overflow:hidden;aspect-ratio:8/5}
 .split i+span{aspect-ratio:12/5}.split .shot+.shot span,.split .shot:has(+.shot) span{aspect-ratio:6/5}
-.split span img{max-width:none;height:auto;aspect-ratio:auto}
+.shot span img{max-width:none;height:auto;aspect-ratio:auto;width:var(--w);margin:var(--y) 0 0 var(--x)}
+.more i{font-style:normal}
 .shot i{display:block;padding:5px 12px;background:var(--pill);color:#ffdca6;font:600 15px/1.4 Barlow,sans-serif;text-align:left}
 .more{color:var(--soft);font-size:15px}.acts .more a{display:inline-block}
-.sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,72px)}
-.sides h2{font-size:clamp(32px,3.6vw,44px)}.sides .note{margin:0 0 8px}.sides .wide{grid-column:1/-1;margin:22px 0 0}
-#linux,#windows{scroll-margin-top:0}
-.row{display:grid;grid-template-columns:170px minmax(0,1fr);gap:20px;align-items:start;padding:20px 0;border-top:1px solid var(--line)}
+.last{padding-top:0}
+/* All, Windows or Linux: site.js puts the choice on <main>. */
+.pick{display:flex;width:fit-content;margin-bottom:clamp(26px,3vw,40px);padding:4px;border-radius:999px;box-shadow:inset 0 0 0 1px #f0b45a73}.pick[hidden]{display:none}
+.pick button{padding:0 clamp(18px,2.4vw,28px);border-radius:999px;color:var(--soft);font-weight:600}.pick button:hover{color:#fff}
+.pick [aria-pressed=true],.pick [aria-pressed=true]:hover{background:var(--gold);color:#1c1009}
+main[data-show=win] .lin,main[data-show=lin] .win{display:none}
+main:is([data-show=win],[data-show=lin]) .split .shot i+span{aspect-ratio:12/5}
+main:is([data-show=win],[data-show=lin]) .split i+span img{width:calc(var(--w)*var(--k));margin:calc(var(--y)*var(--k)) 0 0 calc(var(--x)*var(--k))}
 .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:330px;margin-top:10px}
-.row .body{padding:0}.row .icon{width:30px;height:30px}.row h3{font-size:24px;margin-bottom:4px}.row .acts{padding-top:8px}
 
 .ai,.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px)}
 .ai{margin-top:24px}.ai h3{margin-top:18px}
@@ -159,8 +162,8 @@ code{font:15px/1.4 Consolas,monospace;overflow-wrap:anywhere}
 .mail{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin:22px 0 0}
 .mail a{font-size:clamp(24px,3.4vw,38px);font-weight:600;color:var(--gold);overflow-wrap:anywhere}
 
-.visits{display:flex;align-items:baseline;justify-content:center;gap:14px;margin:clamp(56px,7vw,100px) 20px 0;font:700 clamp(26px,3vw,36px)/1.1 "Barlow Condensed",sans-serif;color:var(--soft)}
-.visits[hidden]{display:none}.visits b{font:400 clamp(60px,8vw,104px)/1 "Londrina Solid",sans-serif;color:var(--gold)}
+.visits{display:flex;align-items:baseline;justify-content:center;gap:8px;margin:clamp(56px,7vw,100px) 20px 0;font:600 20px/1.1 "Barlow Condensed",sans-serif;color:var(--soft)}
+.visits[hidden]{display:none}.visits b{font:400 30px/1 "Londrina Solid",sans-serif;color:var(--gold)}
 .visits .one,.visits.single .many{display:none}.visits.single .one{display:inline}.visits:not([hidden])+footer{margin-top:28px}
 footer{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:clamp(56px,7vw,100px);padding:24px max(20px,calc((100% - 1240px)/2));border-top:1px solid var(--line);color:var(--soft)}
 footer img{border-radius:50%}footer p{margin:0 auto 0 0}
@@ -173,10 +176,17 @@ dialog img{max-height:92vh;width:auto;margin:auto}
 dialog form{position:sticky;top:0;height:0;text-align:right}
 dialog button{width:48px;height:48px;background:#000c;font-size:30px;line-height:1}
 
-@media(max-width:900px){.three{grid-template-columns:repeat(2,minmax(0,1fr))}.feature article,.ai,.duo,.made,.sides{grid-template-columns:minmax(0,1fr)}
+@media(max-width:900px){.three{grid-template-columns:repeat(2,minmax(0,1fr))}.feature article,.ai,.duo,.made{grid-template-columns:minmax(0,1fr)}
 .big{width:100%;max-width:560px;margin:auto}}
-@media(max-width:700px){.top{flex-wrap:wrap;gap:0 12px;padding-bottom:0}.lang{margin-left:auto}.top nav{order:3;width:100%;margin:0 -12px;overflow-x:auto}html{scroll-padding-top:112px}
+@media(max-width:700px){.top{flex-wrap:wrap;gap:0 12px;padding-bottom:0}.lang{margin-left:auto}.top nav{order:3;width:100%;gap:0;justify-content:space-between;margin:0;overflow-x:auto}.top nav a{padding:10px 0;font-size:clamp(14px,4.2vw,17px)}html{scroll-padding-top:112px}
 .hero{min-height:600px}.hero .in{margin-bottom:72px}.head{bottom:14px}.promise{grid-template-columns:minmax(0,1fr);gap:16px}
 .wallets li{grid-template-columns:60px minmax(0,1fr) auto}.wallets code{grid-column:1/-1;grid-row:2}}
-@media(max-width:560px){.row{grid-template-columns:104px minmax(0,1fr);gap:14px}.two,.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.two,.three{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.peek,.head.open .peek{transition:none}}
+
+/* 404.html */
+.lost main{max-width:900px;margin:auto;padding:clamp(28px,6vh,70px) 20px;text-align:center}
+.lost h1{font:400 clamp(35px,5vw,54px)/1.08 "Londrina Solid","Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.lost .pair div{flex-basis:270px}.lost .cta{margin-top:30px}
+.lost .talk{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px;font:600 clamp(19px,2.5vw,26px)/1.25 "Barlow Condensed","Arial Narrow",sans-serif}
+.lost .caption{height:auto}.lost .caption span{visibility:visible}
