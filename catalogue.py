@@ -3,7 +3,7 @@
 # Repositories already transferred to the MrAurevo organisation. The others are linked at their
 # old address, which GitHub redirects after the transfer: links work before, during and after.
 MOVED = [
-    "overwrapped", "UnitConvert", "PixClean", "Canary", "QrTools", "TimeTools", "LocalDock",
+    "overwrapped", "UnitConvert", "PixClean", "Canary", "QrTools", "TimeTools", "Hub-Dev",
     "LocalCrypt", "GameChangelog", "SoftTunes", "VoidBlob", "Hub-Reseau", "Hub-Securite",
     "Hub-Systeme", "Hub-Utilitaires", "Dashboard", "ViewKit", "PluriView-Releases",
     "GamingView-Releases", "CryptoView-Releases", "AI-Interact", "install-receipt", "pidtown",
@@ -40,7 +40,7 @@ HUBS = [
     ("hub-utilitaires", "Hub-Utilitaires", "hub-utilitaires-linux", "Hub-Utilitaires-Linux", "Utilities", "Utilitaires",
      "Text, passwords, PDF, images and batch rename. Clipboard and archives on Windows. Search, hashes and disk map on Linux.",
      "Texte, mots de passe, PDF, images et renommage en lot. Presse-papiers et archives sur Windows. Recherche, empreintes et carte du disque sur Linux."),
-    ("localdock", "LocalDock", "hub-dev-linux", "Hub-Dev-Linux", "Dev", "Dev",
+    ("localdock", "Hub-Dev", "hub-dev-linux", "Hub-Dev-Linux", "Dev", "Dev",
      "Starts and stops your development servers, shows the open ports, and helps with JSON, .env and diffs. The Windows app was called LocalDock.",
      "Lance et arrête tes serveurs de développement, montre les ports ouverts, et aide pour le JSON, les .env et les diffs. L'app Windows s'appelait LocalDock."),
     ("pc-command", "PC-Command", "linux-command", "Linux-Command", "PC Command and Linux Command", "PC Command et Linux Command",
