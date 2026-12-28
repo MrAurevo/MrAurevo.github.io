@@ -12,19 +12,18 @@
     try { localStorage.setItem("lang", b.dataset.lang); } catch (_) {}
   }));
 
-  // All apps, or one system only. A link to #windows or #linux always finds its section.
-  const main = document.querySelector("main"), pick = document.querySelector(".pick");
+  // The small apps: all of them, or one system only. A link to #windows or #linux always finds its section.
+  const small = document.getElementById("small"), pick = document.querySelector(".pick");
   const only = (show) => {
-    main.dataset.show = show;
+    small.dataset.show = show;
     pick.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.show === show));
   };
   pick.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return;
     only(b.dataset.show);
-    const apps = document.getElementById("apps");
-    if (apps.getBoundingClientRect().top < -200) apps.scrollIntoView();
+    if (small.getBoundingClientRect().top < -200) small.scrollIntoView();
   });
   addEventListener("hashchange", () => {
-    if (!/^#(windows|linux)$/.test(location.hash) || main.dataset.show === undefined) return;
+    if (!/^#(windows|linux)$/.test(location.hash) || !small.dataset.show) return;
     only("all"); document.querySelector(location.hash).scrollIntoView();
   });
 
