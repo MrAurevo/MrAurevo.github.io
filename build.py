@@ -68,6 +68,13 @@ def one(a):
             f'<p class="acts">{get(r, n)}<a href="{repo(r)}">{t("Details", "Détails")}</a></p></div></article>')
 
 
+def web(x):
+    """A tool used in the browser: its picture, then a button that opens the page."""
+    k, r, url, n, en, fr = x
+    return (f'<article class="web">{shot(k, n)}<div class="body"><h3>{icon(k)}{n}</h3>{t(en, fr, "p")}'
+            f'<p class="acts"><a class="btn" href="{url}">{t("Open " + n, "Ouvrir " + n)}</a><a href="{repo(r)}">{t("See the code", "Voir le code")}</a></p></div></article>')
+
+
 def line(x):
     r, n, en, fr = x
     return f'<li><a href="{repo(r)}"><b>{n}</b>{t(en, fr)}</a></li>'
@@ -120,7 +127,7 @@ def page():
     values = {
         "FEATURED": both(c.FEATURED, "h2", False), "HUBS": "\n".join(map(both, c.HUBS)), "NEWS": "\n".join(both(x, split=False) for x in c.NEWS),
         "APPS": "\n".join(map(one, c.APPS)), "LINUX_APPS": "\n".join(map(one, c.LINUX_APPS)),
-        "AI_CLIP": clip(ak, an), "AI_TEXT": t(aen, afr, "p"), "AI_REPO": repo(ar), "VOICE_REPO": repo("describe-a-voice"),
+        "AI_CLIP": clip(ak, an), "AI_TEXT": t(aen, afr, "p"), "AI_REPO": repo(ar), "AI_WEB": web(c.AI_WEB), "VOICE_REPO": repo("describe-a-voice"),
         "AI_TOOLS": "\n".join(map(line, c.AI_TOOLS)), "SMALL": "\n".join(map(line, c.SMALL)),
         "CONTACT": contact(), "ROWS": str(max(len(c.APPS), len(c.LINUX_APPS))), "ROWS_ALL": str(max(len(c.APPS), len(c.LINUX_APPS)) + 2), "ABOUT": about(),
         "VISITS": visits(), "TOTAL": total(),
@@ -151,7 +158,7 @@ def stamp(html):
 if __name__ == "__main__":
     (HERE / "index.html").write_text(stamp(page()), encoding="utf-8", newline="\n")
     (HERE / "404.html").write_text(stamp(fill("template-404.html", {"GITHUB": c.GITHUB})), encoding="utf-8", newline="\n")
-    pages = "".join(f"  <url><loc>{c.SITE}/{p}</loc></url>\n" for p in ("", "overwrapped/"))
+    pages = "".join(f"  <url><loc>{c.SITE}/{p}</loc></url>\n" for p in ("", "mix-my-ui/", "overwrapped/"))
     (HERE / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{pages}</urlset>\n', encoding="utf-8", newline="\n")
     (HERE / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {c.SITE}/sitemap.xml\n", encoding="utf-8", newline="\n")
     print("done")

@@ -12,7 +12,7 @@ MOVED = [
     "Forge-Linux", "Diskloom-Linux", "Patchroll-Linux", "Primer-Linux", "Relay-Linux", "Runspill-Linux",
     "Slagbin-Linux", "Vault-Linux", "Hub-Dev-Linux", "Hub-Reseau-Linux", "Hub-Securite-Linux",
     "Hub-Systeme-Linux", "Hub-Utilitaires-Linux", "Dashboard-Linux", "CryptoView-Linux",
-    "GamingView-Linux", "PluriView-Linux", "Linux-Command", "FakeVPS", "PC-Command",
+    "GamingView-Linux", "PluriView-Linux", "Linux-Command", "FakeVPS", "PC-Command", "mix-my-ui",
 ]
 
 
@@ -149,6 +149,11 @@ NOTES = {
 AI_MAIN = ("ai-interact", "AI-Interact", "AI-Interact",
            "See what your AI assistants do, check it, undo it, and make them work together. For Claude Code, Codex and others. Source code only for now.",
            "Vois ce que font tes assistants IA, vérifie-le, annule-le et fais-les travailler ensemble. Pour Claude Code, Codex et d'autres. Code source seulement pour l'instant.")
+
+# The web tool shown under AI-Interact: picture and icon name, repository, address of the page, name, English, French.
+AI_WEB = ("mix-my-ui", "mix-my-ui", "https://mraurevo.com/mix-my-ui/", "Mix My UI",
+          "Pick the button, the menu, the gauges and the background from about 170,000 styles, see your app's look live, then copy it into your AI. In the browser, with nothing to install.",
+          "Choisis le bouton, le menu, les jauges et le fond parmi environ 170 000 styles, vois le résultat en direct, puis copie-le dans ton IA. Dans le navigateur, sans rien installer.")
 
 # repository, name, English, French
 AI_TOOLS = [
